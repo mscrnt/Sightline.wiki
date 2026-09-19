@@ -1,1 +1,76 @@
-Welcome to the Sightline wiki!
+# Sightline
+
+**Sightline** is a modernized, natively-compiled engine fork of the
+[GoldenEye 007 N64 decompilation](https://gitlab.com/kholdfuzion/goldeneye_src),
+covering the **full game** — all campaign levels, all multiplayer maps. The
+game code runs as a native Windows executable against a thin platform layer
+and an OpenGL renderer; no emulator, no RCP simulation.
+
+The repository **is** a fork of the decomp, not a wrapper around it. The
+original matching build is kept permanently buildable as the correctness
+oracle, and the upstream project remains the shared vocabulary for symbols,
+formats and structure.
+
+## Goals
+
+Three deliverables, in dependency order. These are **goals**, not shipped
+features:
+
+1. **Smarter AI** — squad communication and an alarm information graph:
+   guards know only what has been communicated to them. Behaviour archetypes
+   ported *by design* from Perfect Dark (a behavioural reference, never a
+   code dependency).
+2. **Real lighting** — clustered forward rendering with shadow-casting
+   dynamic lights, retaining the original vertex colours as baked indirect
+   light.
+3. **NIGHTWATCH** — an asymmetric online mode: 1 infiltrator versus up to 7
+   human guards, across the campaign.
+
+One rule shapes everything: **nothing is hand-authored per level.** Lights,
+spawns, guard tables and the rest are derived by tooling from existing level
+data, with small override files for corrections.
+
+## Current status
+
+The native Windows build boots the retail game data through the cartridge's
+own front end, and the single-player campaign is playable; current work is a
+mission-by-mission fidelity pass. Phase 0 (the determinism oracle) is
+complete — all 20 campaign levels replay byte-identically across 10
+consecutive runs — and Phase 1 (excising the RCP) is open, with a parallel AI
+track running against the matching build.
+
+## Pages
+
+- [[Getting Started|Getting-Started]] — the Windows quick start, step by step
+- [[ROM Setup|ROM-Setup]] — supplying and checking your own ROM dump
+- [[Building|Building]] — what `setup.ps1` and `build.ps1` do, and the matching build
+- [[Running the Game|Running-the-Game]] — `play.ps1` options, controls and environment tweaks
+- [[Features and Roadmap|Features-and-Roadmap]] — scope, the phases and their gates, what is out of scope
+- [[Original Behaviour and Toggles|Original-Behaviour-and-Toggles]] — Rare's behaviour is the default; the documented toggles
+- [[Custom Boot Models|Custom-Boot-Models]] — replacing the boot-screen models with your own glTF
+- [[Trace Harness|Trace-Harness]] — how behavioural parity is kept
+- [[Licensing|Licensing]] — what the Sightline licenses do and do not cover
+- [[Troubleshooting|Troubleshooting]] — the problems the scripts already diagnose
+
+## Landing page
+
+The project's landing page and short docs are at
+[sightline.loadbearing.games](https://sightline.loadbearing.games). This
+wiki is the longer reference; where the two differ, the public source tree
+is the authority and this wiki follows it.
+
+## How to follow the project
+
+Development happens privately. The GitHub repository is a generated,
+read-only source mirror: each release of the private canonical tree is
+exported and committed there as a single publication commit. This wiki and
+the [project board](https://github.com/users/mscrnt/projects/7) are where
+progress is followed.
+
+GitHub Issues, Discussions and pull requests are not used as this project's
+workflow, and contributions are not accepted through them.
+
+The detailed phase structure lives in
+[docs/ROADMAP.md](https://github.com/mscrnt/Sightline/blob/master/docs/ROADMAP.md);
+the project rules in
+[docs/project-rules.md](https://github.com/mscrnt/Sightline/blob/master/docs/project-rules.md).
