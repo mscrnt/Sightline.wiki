@@ -168,8 +168,15 @@ independently as a standalone AI overhaul on the matching build.
 - **Phase 1 is open**, on the tracks listed above.
 - **The parallel AI track** runs against the matching build.
 - **The native Windows build** boots the retail game data through the
-  cartridge's own front end and the single-player campaign is playable on
-  it. Current work is a mission-by-mission fidelity pass.
+  cartridge's own front end and plays the full single-player campaign.
+- **v0.2.0 shipped QoL Phase 1 on the native build** — the first release
+  with a downloadable Windows binary: semantic controls with persistent
+  remapping, controller layouts and models, mouse and controller
+  sensitivity, hold / toggle crouch and sprint, widescreen aspect ratios and
+  FOV, resolution and window modes, native settings pages and QUIT GAME.
+  See [[Releases|Releases]]. This is Phase 1's platform-shell track (T7:
+  the SDL window, input and timing, mouselook and modern bindings) made
+  playable; the phase structure and gates above are unchanged.
 
 Progress is tracked on the
 [project board](https://github.com/users/mscrnt/projects/7).

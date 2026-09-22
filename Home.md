@@ -32,25 +32,31 @@ data, with small override files for corrections.
 
 ## Current status
 
+**v0.2.0 (QoL Phase 1) is released as a Windows binary** — the first release
+a player can download and run, with no toolchain and no clone. It adds
+semantic keyboard / mouse / controller controls with persistent remapping,
+native settings pages, widescreen aspect ratios and FOV, resolution and
+window modes, and an in-game QUIT GAME. See [[Releases|Releases]].
+
 The native Windows build boots the retail game data through the cartridge's
-own front end, and the single-player campaign is playable; current work is a
-mission-by-mission fidelity pass. Phase 0 (the determinism oracle) is
-complete — all 20 campaign levels replay byte-identically across 10
-consecutive runs — and Phase 1 (excising the RCP) is open, with a parallel AI
-track running against the matching build.
+own front end and plays the full single-player campaign. Phase 0 (the
+determinism oracle) is complete — all 20 campaign levels replay
+byte-identically across 10 consecutive runs — and Phase 1 (excising the RCP)
+is open, with a parallel AI track running against the matching build.
 
 ## Pages
 
-- [[Getting Started|Getting-Started]] — the Windows quick start, step by step
+- [[Download|Releases]] — get the latest release package, what it contains, first run, version history
+- [[Getting Started|Getting-Started]] — play a release, or build from source
 - [[ROM Setup|ROM-Setup]] — supplying and checking your own ROM dump
-- [[Building|Building]] — what `setup.ps1` and `build.ps1` do, and the matching build
-- [[Running the Game|Running-the-Game]] — `play.ps1` options, controls and environment tweaks
+- [[Building|Building]] — what `setup.ps1`, `build.ps1` and `package-release.ps1` do, and the matching build
+- [[Running the Game|Running-the-Game]] — controls, settings, remapping, controller layouts, display, `play.ps1` options
 - [[Features and Roadmap|Features-and-Roadmap]] — scope, the phases and their gates, what is out of scope
 - [[Original Behaviour and Toggles|Original-Behaviour-and-Toggles]] — Rare's behaviour is the default; the documented toggles
-- [[Custom Boot Models|Custom-Boot-Models]] — replacing the boot-screen models with your own glTF
+- [[Custom Boot Models|Custom-Boot-Models]] — the shipped models, and replacing the boot-screen models with your own glTF
 - [[Trace Harness|Trace-Harness]] — how behavioural parity is kept
 - [[Licensing|Licensing]] — what the Sightline licenses do and do not cover
-- [[Troubleshooting|Troubleshooting]] — the problems the scripts already diagnose
+- [[Troubleshooting|Troubleshooting]] — the problems the launcher and the scripts already diagnose
 
 ## Landing page
 
@@ -63,12 +69,14 @@ is the authority and this wiki follows it.
 
 Development happens privately. The GitHub repository is a generated,
 read-only source mirror: each release of the private canonical tree is
-exported and committed there as a single publication commit. This wiki and
-the [project board](https://github.com/users/mscrnt/projects/7) are where
+exported and committed there as a single publication commit. Releases,
+this wiki and the
+[project board](https://github.com/users/mscrnt/projects/7) are where
 progress is followed.
 
-GitHub Issues, Discussions and pull requests are not used as this project's
-workflow, and contributions are not accepted through them.
+GitHub [Issues](https://github.com/mscrnt/Sightline/issues) are open for
+bug reports and questions. Pull requests are not accepted — the mirror is a
+generated tree, so there is nothing for a pull request to merge into.
 
 The detailed phase structure lives in
 [docs/ROADMAP.md](https://github.com/mscrnt/Sightline/blob/master/docs/ROADMAP.md);

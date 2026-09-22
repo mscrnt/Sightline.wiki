@@ -1,6 +1,7 @@
 **Sightline**
 
 - [[Home]]
+- [[Releases]]
 - [[Getting Started|Getting-Started]]
 - [[ROM Setup|ROM-Setup]]
 - [[Building]]

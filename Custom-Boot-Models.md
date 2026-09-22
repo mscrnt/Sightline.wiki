@@ -18,6 +18,8 @@ the original's spin — Rare's choreography, faithfully reproduced.
 | `boot.rareware_logo` | the model on the Rareware boot screen |
 | `boot.goldeneye_logo` | the GOLDENEYE logo model on the logo screen |
 | `boot.legal_page` | the artwork layer of the Legal screen (six flat quads; the legal wording is font-rendered at run time and is not part of the model) |
+| `controllers.xbox` | the Xbox-family controller on the watch's Control Options page (a model with a part table: one node per physical control, `extras.sl_part` — see `docs/asset-overrides.md`, "Parts") |
+| `controllers.dualsense` | the PlayStation-family controller, the same page |
 
 ## The shipped models
 
@@ -30,15 +32,54 @@ provenance notes), and `build.ps1` converts every package into
 `build\win32\data\asset-overrides\`, so a build shows them with no import
 step. The converted `.slmodel` is a build output and is not tracked.
 
-The shipped models are released under CC0 1.0 Universal — see
+The four boot models are released under CC0 1.0 Universal — see
 [data/asset-overrides/LICENSE.md](https://github.com/mscrnt/Sightline/blob/master/data/asset-overrides/LICENSE.md)
-and [[Licensing|Licensing]].
+and [[Licensing|Licensing]]. A release package ships the compiled
+`.slmodel` files under `data\asset-overrides\boot\`.
 
 To see the original logos instead, turn the whole feature off:
 
 ```powershell
 $env:SL_ASSET_OVERRIDES = "0"
 ```
+
+## The controller models
+
+Since v0.2.0 the tree also ships two **controller** models under
+[data/asset-overrides/source/controllers/](https://github.com/mscrnt/Sightline/tree/master/data/asset-overrides/source/controllers)
+— `xbox` (asset id `controllers.xbox`) and `dualsense`
+(`controllers.dualsense`). The watch's Control Options page draws the
+attached controller in place of the N64 pad when an Xbox-family or
+PlayStation-family pad is driving the game, its parts moving with your
+hands and the family's own button names beside it (see
+[[Running the Game|Running-the-Game]]). Like the boot models they are
+committed as glTF source, compiled by `build.ps1`, and shipped compiled in
+a release package under `data\asset-overrides\controllers\`. With no such
+pad, or with the feature turned off, the page draws the original N64
+controller.
+
+**These two models are not Sightline-authored and are not CC0.** They are
+third-party work under **CC-BY-4.0**, modified for Sightline:
+
+- the Xbox pad is based on "Xbox Controller" by
+  [umkhero](https://sketchfab.com/umkhero)
+  ([source](https://sketchfab.com/3d-models/xbox-controller-32d17951703b4e05abed11a1c65f5909));
+- the DualSense is based on "Playstation 5 Dualsense" by
+  [AHarmlessPotato](https://sketchfab.com/AHarmlessPotato)
+  ([source](https://sketchfab.com/3d-models/playstation-5-dualsense-878c1f882808477ab81c2fe86d5a3936));
+
+both under [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/). The
+changes (each mesh split into one node per physical control with pivots,
+re-based into the N64 pad's model frame, PBR maps dropped, textures resized,
+manufacturer logos removed, compiled to `.slmodel`) and the full credit line
+a release must reproduce are in each package's `ATTRIBUTION.md`, which the
+release package carries under `LICENSES\third-party\controllers\<name>\`.
+Their glTF declares every image as `extras.sl_third_party`, never
+`sl_authored`, and the importer refuses a file that claims both. The one
+Sightline-authored part in each — the plain Guide and PS buttons drawn by
+the project owner to replace the logo-shaped originals — is flagged
+`sl_authored_part`. No endorsement by the authors is implied. Neither model
+is derived from any GoldenEye data.
 
 ## Installing your own
 

@@ -28,6 +28,15 @@ a provenance string — currently the four boot packages (`goldeneye_logo`,
 `legal_page`, `nintendo_logo`, `rareware_logo`). See
 [[Custom Boot Models|Custom-Boot-Models]].
 
+**The two controller models** under `data/asset-overrides/source/controllers/`
+(`xbox`, `dualsense`) are **not** Sightline-authored and are outside both
+grants: they are third-party CC-BY-4.0 work by their Sketchfab authors,
+modified for Sightline, with the credit line a release must reproduce in
+each package's `ATTRIBUTION.md` (a release package carries these under
+`LICENSES\third-party\controllers\`). Only the two replacement parts
+flagged `sl_authored_part` — the plain Guide and PS buttons — are the
+project owner's own. See [[Custom Boot Models|Custom-Boot-Models]].
+
 ## What the grants do not cover
 
 The Sightline licenses apply only to material owned by the Sightline project
