@@ -48,9 +48,10 @@ If you have something like `007 - GoldenEye (USA).zip`:
 ## Byte-swapped dumps
 
 If the extracted file is `.n64` or `.v64`, it is byte-swapped. Convert it to
-a big-endian `.z64` with a ROM tool (or re-dump) before use. **The native
-launcher does not detect this and will not run correctly** with a swapped
-file. The header magic tells the formats apart:
+a big-endian `.z64` with a ROM tool (or re-dump) before use. Since v0.2.0
+the game refuses a swapped file at start-up, before it boots, with the
+reason on the console ("the file does not start with the big-endian .z64
+magic"). The header magic tells the formats apart:
 
 | Magic | Meaning |
 |---|---|
@@ -60,7 +61,9 @@ file. The header magic tells the formats apart:
 
 ## Self-check in PowerShell
 
-The native launcher does not verify the file for you, so check it yourself:
+At start-up the game checks the size, the `.z64` magic and a checksum of the
+audio microcode segment it reads out of the ROM; it does not hash the whole
+file. To confirm you have exactly the supported dump, check it yourself:
 
 ```powershell
 (Get-Item .\baserom.u.z64).Length                    # 12582912
@@ -70,6 +73,37 @@ The native launcher does not verify the file for you, so check it yourself:
 Size and hash must both match. A wrong hash with the right size usually means
 a byte-swapped or modified dump; a wrong size usually means an archive, a
 different region, or a file with a header added.
+
+## Optional inputs for COMMUNITY HD and XBLA
+
+The ROM is the game. The COMMUNITY HD and XBLA presentations
+([Running the Game → Presentation](Running-the-Game#presentation)) only
+replace artwork, and each comes from a different file. None of them is the
+ROM, and none of them is a substitute for it.
+
+| Input | Needed for | Identity |
+|---|---|---|
+| **GoldenEye 007 (USA) N64 ROM** — required | the game itself, and several preparation steps | the dump above |
+| **Community HD release** — optional | the COMMUNITY HD texture pack | the [GoldenEye 007 HD](https://github.com/GhostlyDark/GoldenEye-007-HD) project's pinned release, downloaded on your machine from its maintainers by `Get-Textures.cmd` (release package) or `prepare-textures.ps1` (source checkout), and checked against the size and SHA-256 in `community-source.json` |
+| **XBLA source archive** — optional | the XBLA texture pack and world assets | user-supplied; Sightline does not provide, locate or download it |
+
+One XBLA archive is known to work with the current preparation tools:
+
+| | |
+|---|---|
+| file | `GoldenEye_007_XBLA.7z` |
+| size | 242343042 bytes |
+| SHA-256 | `dfb7b35afd9767f671469e00cf34bb454b6acc3c2ddf93d4953bc056611f6eb2` |
+| SHA-1 | `1522e3d4f36d56f4d089f9c2fdebfb73b5ef2c9b` |
+
+These are checksums of that **archive file as a whole** — not of anything
+inside it, and not of the N64 ROM. Renaming the file does not change them (a
+copy renamed to `texsources\xbla-source.7z` still matches); repacking the
+same content produces a different archive with different hashes, which may
+still work, because the tools read the archive's own index. A matching hash
+identifies the tested archive; it says nothing about where a copy came
+from. The preparation steps are in
+[docs/xbla-setup.md](https://github.com/mscrnt/Sightline/blob/master/docs/xbla-setup.md).
 
 ## What `make verify-rom` checks
 

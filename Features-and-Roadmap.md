@@ -177,6 +177,15 @@ independently as a standalone AI overhaul on the matching build.
   See [[Releases|Releases]]. This is Phase 1's platform-shell track (T7:
   the SDL window, input and timing, mouselook and modern bindings) made
   playable; the phase structure and gates above are unchanged.
+- **v0.3.0 shipped Visual Fidelity on the native build**: the PRESENTATION
+  setting (ORIGINAL, the Community HD texture pack, or the XBLA remaster's
+  textures and world assets prepared from user-supplied sources), WORLD
+  DETAIL, and FRAME RATE above the game's own rate with a SHOW FPS counter.
+  See [[Releases|Releases]]. All of it is a choice of what is drawn over the
+  game's own simulation, made within Phase 1. It is **not** Phase 2's
+  sim/render decoupling — extra frames re-draw a finished game frame with a
+  blended camera, and the game still ticks at its own rate — and not
+  Phase 3's derived lighting, which remains a goal.
 
 Progress is tracked on the
 [project board](https://github.com/users/mscrnt/projects/7).

@@ -34,13 +34,13 @@ grants: they are third-party CC-BY-4.0 work by their Sketchfab authors,
 modified for Sightline, with the credit line a release must reproduce in
 each package's `ATTRIBUTION.md` (a release package carries these under
 `LICENSES\third-party\controllers\`). Only the two replacement parts
-flagged `sl_authored_part` — the plain Guide and PS buttons — are the
-project owner's own. See [[Custom Boot Models|Custom-Boot-Models]].
+flagged `sl_authored_part` — the plain Guide and PS buttons — are
+Sightline-authored. See [[Custom Boot Models|Custom-Boot-Models]].
 
 ## What the grants do not cover
 
-The Sightline licenses apply only to material owned by the Sightline project
-owner. Nothing in them grants any rights to:
+The Sightline licenses apply only to first-party Sightline material, whose
+rights the project holds. Nothing in them grants any rights to:
 
 - **The upstream GoldenEye decompilation** — everything present in
   `gitlab.com/kholdfuzion/goldeneye_src`: the upstream parts of `src/`,
@@ -62,6 +62,19 @@ owner. Nothing in them grants any rights to:
   This project is unaffiliated with Rare, Nintendo, MGM or Danjaq, and
   distributes no ROM or ROM-derived game assets. See
   [[ROM Setup|ROM-Setup]] and the readme's *Assets and legal posture*.
+- **The replacement artwork the COMMUNITY HD and XBLA presentations draw.**
+  The Community HD textures are the
+  [GoldenEye 007 HD](https://github.com/GhostlyDark/GoldenEye-007-HD)
+  texture pack, created by intermissionfb with font textures by GhostlyDark;
+  they remain their authors' work and are not included in or redistributed
+  with Sightline — the pinned release is downloaded and converted on the
+  player's machine. The XBLA remaster's artwork belongs to its rightsholders
+  and comes only from the player's own copy; Sightline distributes no
+  remaster asset and nothing converted from one.
+- **The README screenshots** (`docs/images/*.png`), which show the game's,
+  the Community HD project's and the remaster's artwork; that material keeps
+  its rightsholders' status. See
+  [docs/images/README.md](https://github.com/mscrnt/Sightline/blob/master/docs/images/README.md).
 
 ## Related
 

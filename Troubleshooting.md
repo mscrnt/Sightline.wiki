@@ -79,12 +79,40 @@ size, magic, region and hash separately and names the actual cause.
 ### Verifying the download
 
 ```powershell
-(Get-FileHash .\Sightline-v0.2.0-win32.zip -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.3.0-win32.zip -Algorithm SHA256).Hash
 ```
 
-must equal the hash in `Sightline-v0.2.0-win32.zip.sha256` from the release
-page. `VERSION.txt` inside the package lists the SHA-256 of every shipped
-file, including `sightline.exe`.
+must equal the hash in `Sightline-v0.3.0-win32.zip.sha256` from the release
+page (substitute the version you downloaded). `VERSION.txt` inside the
+package lists the SHA-256 of every shipped file, including `sightline.exe`.
+
+### COMMUNITY HD or XBLA looks exactly like ORIGINAL
+
+The selected set was not found, so every texture falls back to the game's
+own. The console says which folder was looked for, once per run:
+
+```
+sl_texprov: TEXTURES=COMMUNITY HD root=...\sightline\assets\texpacks (player data) set-folder=...\texpacks\community NOT FOUND - every texture falls back to ORIGINAL
+```
+
+- **Release package:** run `Get-Textures.cmd` (COMMUNITY HD). XBLA needs a
+  texture pack and world assets prepared with a source checkout and written
+  to `%LOCALAPPDATA%\sightline\assets\texpacks` and `...\worldassets` (the
+  `-TexturesOut` / `-WorldOut` parameters of `prepare-all.ps1`).
+- **Source checkout:** run `.\tools\windows\prepare-all.ps1` and launch with
+  `play.ps1`, which points the game at the checkout's `texpacks\` and
+  `worldassets\`.
+
+A texture the pack does not cover is always drawn as the game's own, so a
+COMMUNITY HD scene can mix both; that is expected.
+
+### FRAME RATE is set higher but the counter stays at the game's rate
+
+Extra frames are drawn only when one fits before the next game frame and
+the camera pair is continuous. A view too heavy to draw twice in a game
+frame (dense XBLA views, for one), VSYNC on a 60 Hz display, a camera cut
+or a minimised window all present at the game's own rate. Try ORIGINAL or
+COMMUNITY HD, or turn VSYNC off, to see the extra frames.
 
 ## Controls and settings
 

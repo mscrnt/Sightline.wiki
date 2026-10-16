@@ -32,11 +32,17 @@ data, with small override files for corrections.
 
 ## Current status
 
-**v0.2.0 (QoL Phase 1) is released as a Windows binary** — the first release
-a player can download and run, with no toolchain and no clone. It adds
-semantic keyboard / mouse / controller controls with persistent remapping,
-native settings pages, widescreen aspect ratios and FOV, resolution and
-window modes, and an in-game QUIT GAME. See [[Releases|Releases]].
+**v0.3.0 (Visual Fidelity) is the current release**, a Windows binary that
+needs no toolchain and no clone. It adds **PRESENTATION** — one setting that
+chooses ORIGINAL (the cartridge's own artwork), COMMUNITY HD (the GoldenEye
+007 HD texture pack, fetched on your machine by the package's
+`Get-Textures.cmd`) or XBLA (the remaster's textures and world assets,
+prepared from your own sources with a source checkout) — plus WORLD DETAIL,
+FRAME RATE above the game's own rate and a SHOW FPS counter. v0.2.0 (QoL
+Phase 1) brought semantic keyboard / mouse / controller controls with
+persistent remapping, native settings pages, widescreen aspect ratios and
+FOV, resolution and window modes, and an in-game QUIT GAME. See
+[[Releases|Releases]].
 
 The native Windows build boots the retail game data through the cartridge's
 own front end and plays the full single-player campaign. Phase 0 (the
@@ -50,7 +56,7 @@ is open, with a parallel AI track running against the matching build.
 - [[Getting Started|Getting-Started]] — play a release, or build from source
 - [[ROM Setup|ROM-Setup]] — supplying and checking your own ROM dump
 - [[Building|Building]] — what `setup.ps1`, `build.ps1` and `package-release.ps1` do, and the matching build
-- [[Running the Game|Running-the-Game]] — controls, settings, remapping, controller layouts, display, `play.ps1` options
+- [[Running the Game|Running-the-Game]] — controls, settings, PRESENTATION, remapping, controller layouts, display and frame rate, `play.ps1` options
 - [[Features and Roadmap|Features-and-Roadmap]] — scope, the phases and their gates, what is out of scope
 - [[Original Behaviour and Toggles|Original-Behaviour-and-Toggles]] — Rare's behaviour is the default; the documented toggles
 - [[Custom Boot Models|Custom-Boot-Models]] — the shipped models, and replacing the boot-screen models with your own glTF
@@ -67,16 +73,11 @@ is the authority and this wiki follows it.
 
 ## How to follow the project
 
-Development happens privately. The GitHub repository is a generated,
-read-only source mirror: each release of the private canonical tree is
-exported and committed there as a single publication commit. Releases,
-this wiki and the
+Releases, this wiki and the
 [project board](https://github.com/users/mscrnt/projects/7) are where
-progress is followed.
-
-GitHub [Issues](https://github.com/mscrnt/Sightline/issues) are open for
-bug reports and questions. Pull requests are not accepted — the mirror is a
-generated tree, so there is nothing for a pull request to merge into.
+progress is followed. GitHub
+[Issues](https://github.com/mscrnt/Sightline/issues) are open for bug
+reports and questions. Pull requests are not accepted.
 
 The detailed phase structure lives in
 [docs/ROADMAP.md](https://github.com/mscrnt/Sightline/blob/master/docs/ROADMAP.md);

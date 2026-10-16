@@ -55,6 +55,7 @@ family is attached.
 | scope zoom in / out | wheel up / down while aiming with the sniper rifle or the camera | d-pad up / down |
 | classic B | Space (use-or-reload, as the cartridge's B) | — |
 | watch / pause | Tab or Esc | Start (Options) |
+| cycle PRESENTATION (ORIGINAL → COMMUNITY HD → XBLA) | F5 | View (Create) |
 | d-pad | arrow keys | — (the pad's d-pad carries the weapon cycle and the zoom) |
 | menus | move the mouse to point, left click to select; W A S D or the arrows move, the wheel steps up and down, Enter selects, Esc backs out | left stick, A confirms, B backs out |
 | intros | left click, or any button, skips one screen | |
@@ -98,7 +99,7 @@ offered on the native build.
 
 Two views of one settings store: **OPTIONS → SETTINGS** on the front end
 (a tab strip: CONTROL, GAMEPLAY, DISPLAY, PAD) and the **SIGHTLINE** page in
-Bond's watch during a mission (its CONTROLS, GAMEPLAY, DISPLAY and BINDINGS
+Bond's watch during a mission (its GRAPHICS, GAMEPLAY, DISPLAY and CONTROLS
 children). A change made in either shows in the other; most take effect on
 the next frame or the next poll, with no restart.
 
@@ -106,8 +107,12 @@ the next frame or the next poll, with no restart.
 |---|---|
 | CONTROL | LOOK UP/DOWN (the pad stick's pitch convention, the game's own option), AIM CONTROL (hold / toggle, the game's own option), INVERT MOUSE Y, MOUSE SENSITIVITY, SCOPED SENSITIVITY, BINDINGS |
 | GAMEPLAY | SPRINT (OFF / ON), SPRINT MODE (HOLD / TOGGLE), CROUCH MODE (HOLD / TOGGLE) |
-| DISPLAY | WINDOW MODE, RESOLUTION, VSYNC, ASPECT RATIO (4:3 / 16:9 / 21:9 / 32:9), FIELD OF VIEW |
+| DISPLAY | WINDOW MODE, RESOLUTION, VSYNC, FRAME RATE, SHOW FPS, ASPECT RATIO (4:3 / 16:9 / 21:9 / 32:9), FIELD OF VIEW, WORLD DETAIL (ORIGINAL / ENHANCED), PRESENTATION (ORIGINAL / COMMUNITY HD / XBLA) |
 | PAD | BUTTON LAYOUT, STICK LAYOUT, LOOK SENSITIVITY, LOOK DEADZONE, MOVE DEADZONE, CONTROLLER (the attached family, informational), BINDINGS |
+
+In the watch, **GRAPHICS** holds WORLD DETAIL and PRESENTATION; **DISPLAY**
+holds the window, frame-rate, aspect and FOV rows; **CONTROLS** holds the
+layouts, the stick tuning, the mouse rows and BINDINGS.
 
 Everything on these pages is persisted in a small, human-readable
 `key=value` file, **`%LOCALAPPDATA%\sightline\config.ini`** (the `-Demo`
@@ -117,6 +122,50 @@ missing file means defaults; a malformed value falls back to that setting's
 default. The cartridge's own per-folder options stay in the cartridge save
 (`eeprom.bin`) exactly as Rare wrote them; nothing in the game code reads
 `config.ini` directly.
+
+## Presentation
+
+Since v0.3.0 one setting, **PRESENTATION**, chooses how the game looks. The
+simulation is the game's own in every presentation; only what is drawn
+changes.
+
+| PRESENTATION | What it draws | What it needs |
+|---|---|---|
+| **ORIGINAL** (default) | the cartridge's own textures and models, read from your ROM | nothing more |
+| **COMMUNITY HD** | the [GoldenEye 007 HD](https://github.com/GhostlyDark/GoldenEye-007-HD) texture pack (by intermissionfb, font textures by GhostlyDark) where it covers a texture | the pack, converted on your machine |
+| **XBLA** | the Xbox 360 remaster's textures and world assets: backgrounds, skies, characters, props and first-person models, across all 20 campaign missions | a texture pack and world assets prepared from your own ROM and your own copy of the remaster |
+
+![The Dam's gate yard in three vertical slices: ORIGINAL on the left, XBLA in the middle, COMMUNITY HD on the right](https://raw.githubusercontent.com/mscrnt/Sightline/v0.3.0/docs/images/dam-presentations.png)
+
+**Switching.** F5, or View / Create on a controller, cycles ORIGINAL →
+COMMUNITY HD → XBLA in a level. The front end has it under **OPTIONS →
+SETTINGS → DISPLAY → PRESENTATION**, the watch under **SIGHTLINE →
+GRAPHICS**; one stored value (`presentation` in `config.ini`) serves all
+three, and F5 is a binding like any other (the PRESENTATION action).
+
+**Where the sets come from.**
+
+- *Release package:* `Get-Textures.cmd` fetches and converts the Community
+  HD pack into `%LOCALAPPDATA%\sightline\assets\texpacks\community`. The
+  package carries no XBLA tooling.
+- *Source checkout:* `.\tools\windows\prepare-all.ps1` prepares both texture
+  packs and every XBLA stage into the checkout's `texpacks\` and
+  `worldassets\`, which `play.ps1` finds by itself. Its `-TexturesOut` and
+  `-WorldOut` parameters write the same sets to
+  `%LOCALAPPDATA%\sightline\assets\texpacks` and `...\worldassets`, where a
+  release package reads them. See [[Getting Started|Getting-Started]] step 7
+  and [[ROM Setup|ROM-Setup]] for the inputs.
+
+**Fallbacks.** A texture the selected pack does not cover, or a stage or
+item the prepared XBLA set does not carry, is drawn as the game's own;
+COMMUNITY HD and XBLA never fall back to each other. With nothing prepared,
+every presentation looks like ORIGINAL.
+
+Where the remaster and the game disagree, the XBLA presentation follows
+documented, numbered changes in
+[docs/divergences.md](https://github.com/mscrnt/Sightline/blob/master/docs/divergences.md)
+(D-023 onwards) that apply only under XBLA. Per-stage open items are in
+[docs/backlog.md](https://github.com/mscrnt/Sightline/blob/master/docs/backlog.md).
 
 ## Remapping
 
@@ -174,7 +223,7 @@ parts move with your hands (sticks tilt, buttons depress, triggers swing),
 and beside it the family's own button names — `A` on an Xbox pad, `CROSS`
 on a DualSense — with the actions currently bound to them, updated live from
 the binding table. A control bound to nothing reads UNBOUND. Start is the
-watch; View / Create places a run mark (a developer diagnostic). With no
+watch; View / Create cycles PRESENTATION. With no
 pad, or one SDL classifies as another family, the page draws the original
 N64 controller.
 
@@ -212,13 +261,34 @@ On the DISPLAY tab:
 - **RESOLUTION** — a list of the display's real modes. In windowed mode
   only the height is authoritative; the aspect decides the width.
 - **VSYNC** — off (the default: the frame pacer sets the cadence) or on.
+- **FRAME RATE** — ORIGINAL (the default: one presented frame per game
+  frame, the accepted pacing), 30, 60, 120, 144, 165, 240 or UNLIMITED.
+  Above the game's own rate, extra frames are presented between game frames
+  by re-drawing the frame with a camera blended between its two latest
+  positions; the game itself still runs at its own rate, and per-tick traces
+  are byte-identical with and without it. A cap below the game's rate (30)
+  only skips presents. Nothing extra is drawn when in doubt — a camera cut,
+  a teleport or respawn, a level load, a minimised window, or a frame
+  already past its slot — so a view
+  too heavy for an extra frame (dense XBLA views, for one) is presented at
+  the game's own rate. With VSYNC on, a 60 Hz display leaves no room for an
+  extra frame. Applies on the next frame.
+- **SHOW FPS** — OFF (default) or ON: a small counter of frames actually
+  presented per second, in the upper-right corner of the view. Built-in
+  bug-mark and SL_SHOT captures omit it; desktop screenshots can include it.
+- **WORLD DETAIL** — ORIGINAL (default) or ENHANCED. ENHANCED stops the
+  near-fog visibility range from withholding props and characters at the
+  render seam, so they stay drawn until the far-fog cull or the room /
+  portal set removes them. Render only: the simulation's own copy of the
+  test is untouched.
+- **PRESENTATION** — see [Presentation](#presentation).
 
-The widescreen cursor repair is part of v0.2.0: at a wide aspect the game's
+The widescreen cursor repair (since v0.2.0): at a wide aspect the game's
 menu pointer is drawn across the whole frame rather than stopping at the
 edge of the 4:3 image, and a click in a side band confirms nothing.
 
-Known issue in v0.2.0: the gun-barrel / sniper intro's composition is
-misaligned at widescreen aspects (internal #67).
+Known issue, still open in v0.3.0: the gun-barrel / sniper intro's
+composition is misaligned at widescreen aspects (internal #67).
 
 ## Mouse
 
@@ -262,6 +332,7 @@ On the GAMEPLAY tab:
 | `-Cheats <list>` | **Developer:** switch on the game's own cheats for a direct-boot level, by the cheat menu's names (`allguns`, `maxammo`, `invincible`, `infammo`, `2xhealth`, `dkmode`, `paintball`, `tiny`, `turbo`, …) or by number. Direct boot only. A cheated mission is not recorded as completed — the cartridge's own rule. |
 | `-Weapon <name>` | **Developer:** the item Bond holds in his right hand once the level is in first person (`pp7`, `dd44`, `klobb`, `kf7`, `zmg`, `d5k`, `phantom`, `ar33`, `rcp90`, `shotgun`, `autoshotgun`, `sniper`, `cougar`, `goldengun`, `laser`, `grenadelauncher`, `rocketlauncher`, `grenade`, `timedmine`, `proximitymine`, `remotemine`, `taser`, …), by ITEM_IDS stem or by number. Added to the inventory with a full load if the level did not hand it out, so `-Cheats` is not required. Direct boot only. |
 | `-TeleportMark <file>` | **Developer:** start at the viewpoint saved in a mark file from an earlier run (position, heading, pitch and room, applied once after the level initialises; no input replay). Direct boot only. |
+| `-Presentation <name>` | Start on a named PRESENTATION — `ORIGINAL`, `COMMUNITY` or `XBLA`. It writes the one stored `presentation` value into the config the run uses, so F5 keeps cycling from there. |
 | `-Quiet` | Skip the controls summary. |
 | `-NoConsoleCapture` | A playable, low-overhead launch: run capture is off and stdout / stderr go to files under `%LOCALAPPDATA%\sightline\nocapture` (`SL_NOCAPTURE_DIR` overrides). The run is **not recorded**. It is not a measurement launch. |
 | `-MeasurementMode` | **Developer:** the canonical measurement launch — a 960x720 window, a scratch save, every other `SL_*` variable cleared for the child, exits at frame 1600, streams under `%LOCALAPPDATA%\sightline\measurement`, and a second console window that is part of the process creation being reproduced. Not for playing; cannot be combined with `-NoConsoleCapture`. |
@@ -311,6 +382,9 @@ outside the repository:
 | The ROM path `Sightline.cmd` asked for | `%LOCALAPPDATA%\sightline\rom-path.txt` | `SL_ROM` takes precedence |
 | Run capture from `play.ps1`: each launch's input stream, log and crash report (last five kept) | `%USERPROFILE%\.sightline\runs\` | `SL_RUN_DIR`; `SL_RUN=0` disables. `Sightline.cmd` sets `SL_RUN=0`, so a release package records nothing |
 | Boot models you install with `asset-import.ps1` | `%LOCALAPPDATA%\sightline\assets\` | `SL_ASSET_OVERRIDE_DIR` |
+| Prepared texture packs (COMMUNITY HD, XBLA) read by a release package | `%LOCALAPPDATA%\sightline\assets\texpacks\` | `SL_TEXPACK_ROOT`; `play.ps1` points a checkout at its own `texpacks\` |
+| Prepared XBLA world assets read by a release package | `%LOCALAPPDATA%\sightline\assets\worldassets\` | `SL_WORLDASSET_ROOT`; `play.ps1` points a checkout at its own `worldassets\` |
+| The Community HD archive `Get-Textures.cmd` downloaded | `%LOCALAPPDATA%\sightline\cache\` | — |
 
 Both launchers create the directory if it is missing. Because the save and
 the settings live outside the tree, extracting a new release or deleting a

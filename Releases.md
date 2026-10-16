@@ -19,10 +19,10 @@ excerpts before a release is cut.
    file's hash:
 
 ```powershell
-(Get-FileHash .\Sightline-v0.2.0-win32.zip -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.3.0-win32.zip -Algorithm SHA256).Hash
 ```
 
-(`sha256sum -c Sightline-v0.2.0-win32.zip.sha256` elsewhere.) The release
+(`sha256sum -c Sightline-v0.3.0-win32.zip.sha256` elsewhere.) The release
 page and `VERSION.txt` inside the package also record the SHA-256 of
 `sightline.exe` and of every other file in the package.
 
@@ -33,10 +33,12 @@ page and `VERSION.txt` inside the package also record the SHA-256 of
 | `sightline.exe` | the game: a 32-bit (i686, PE32) Windows executable |
 | `SDL2.dll`, `libwinpthread-1.dll` | the runtime DLLs the executable imports (read off its import table at packaging time, not a hand-kept list) |
 | `Sightline.cmd` | the launcher: finds your ROM, sets the launch environment and runs `sightline.exe` |
+| `Get-Textures.cmd` | optional, since v0.3.0: fetches the Community HD texture pack from its maintainers and converts it for the COMMUNITY HD presentation (see [First run](#first-run)) |
+| `tools\get-textures.ps1`, `tools\community-source.json`, `tools\mapping\community.json` | what `Get-Textures.cmd` runs: the fetcher and converter, the pinned release's identity (repository, tag, asset name, size, SHA-256), and the texture-number mapping — identities only, no pixels |
 | `data\asset-overrides\boot\*.slmodel` | the four Sightline-authored boot-screen models (CC0) |
 | `data\asset-overrides\controllers\*.slmodel` | the Xbox and DualSense controller models drawn on the watch's controller page (third-party CC-BY-4.0 work, modified; see [[Custom Boot Models|Custom-Boot-Models]]) |
 | `LICENSES\` | the Sightline code (0BSD) and artwork (CC0) grants, the inventory `README.md`, `asset-overrides-LICENSE.md`, and `third-party\controllers\<name>\ATTRIBUTION.md` for each controller model |
-| `README.txt` | the ROM requirement, quick start, where files are written, how to verify the download |
+| `README.txt` | the ROM requirement, quick start, the optional Community HD textures, where files are written, how to verify the download |
 | `VERSION.txt` | provenance: version, source commits and tags, build date, toolchain identity, build flags, the link-map input's hash, and the SHA-256 of every file in the package |
 
 The package is built by `tools\windows\build.ps1` from a clean checkout of
@@ -68,14 +70,32 @@ magic and a checksum of the audio microcode segment at start-up, and refuses
 a byte-swapped (`.n64` / `.v64`), patched or truncated ROM with the reason
 on the console. See [[Troubleshooting|Troubleshooting]].
 
+### Optional: the Community HD textures
+
+Double-click `Get-Textures.cmd` once. It downloads the pinned official
+release of the [GoldenEye 007 HD](https://github.com/GhostlyDark/GoldenEye-007-HD)
+texture pack (created by intermissionfb, font textures by GhostlyDark)
+straight from its maintainers, checks it against the size and SHA-256 in
+`tools\community-source.json`, and converts it into
+`%LOCALAPPDATA%\sightline\assets\texpacks\community`. It needs nothing but the
+Windows PowerShell that ships with Windows; re-running it costs one hash
+check. Then choose **OPTIONS → SETTINGS → DISPLAY → PRESENTATION = COMMUNITY
+HD**, or press **F5** in a level. Sightline redistributes no part of the pack.
+
+The XBLA presentation is not set up by the package: its texture pack and
+world assets are prepared from your own copy of the remaster with a source
+checkout — see [Running the Game → Presentation](Running-the-Game#presentation).
+
 Nothing inside the extracted folder is written to. The package writes only
 under `%LOCALAPPDATA%\sightline`:
 
 | File | What |
 |---|---|
 | `eeprom.bin` | the cartridge save, created on first run |
-| `config.ini` | the native settings (controls, bindings, display) |
+| `config.ini` | the native settings (controls, bindings, display, presentation) |
 | `rom-path.txt` | the ROM path, only if the launcher asked for it |
+| `assets\texpacks\community\` | the converted Community HD textures, only if you ran `Get-Textures.cmd` |
+| `cache\` | the downloaded pack archive, kept so a second run needs no network |
 
 ## System requirements
 
@@ -83,6 +103,41 @@ Windows 10 or 11 (x64) with OpenGL drivers. The build is 32-bit. No other
 platform is supported.
 
 ## Versions
+
+### v0.3.0 — Visual Fidelity
+
+`Sightline-v0.3.0-win32.zip`, SHA-256
+`ac2e621dcad78aeb72f8e8a1adcf8c6f3609a644001a9ac7da969cb252f0a554`. Notes:
+[docs/releases/v0.3.0.md](https://github.com/mscrnt/Sightline/blob/master/docs/releases/v0.3.0.md).
+Everything new changes how the game is drawn, never how it plays: the
+simulation is the game's own in every setting, and every new setting
+defaults to the v0.2.0 rendering.
+
+- **PRESENTATION — ORIGINAL / COMMUNITY HD / XBLA:** one setting that moves
+  the texture and world-asset providers together. COMMUNITY HD draws the
+  GoldenEye 007 HD texture pack where it covers a texture (fetched by
+  `Get-Textures.cmd`); XBLA draws the Xbox 360 remaster's textures,
+  backgrounds, skies, characters, props and first-person models across all
+  20 campaign missions, prepared from your own sources with a source
+  checkout. Where the remaster and the game disagree, the difference is a
+  numbered entry in `docs/divergences.md` that applies only under XBLA.
+  F5, or View / Create on a controller, cycles it in a level.
+- **WORLD DETAIL — ORIGINAL / ENHANCED:** props and characters are no longer
+  withheld by the near-fog visibility range at the render seam. Render only.
+- **FRAME RATE** (ORIGINAL, 30, 60, 120, 144, 165, 240, UNLIMITED) and
+  **SHOW FPS:** frames presented between game frames with a blended camera;
+  the simulation's rate and its per-tick traces are unchanged.
+- **Fixes:** the model-code crashes when shooting guards (a byte-order
+  defect in the native model loader, under every presentation); dynamic
+  doors drawn at the game's own live box; destroyed objects kept;
+  renderer repairs under XBLA.
+
+Known and deferred: the gun-barrel / sniper intro's widescreen composition
+(internal #67) is still open. XBLA frame time in dense views is open, and an
+XBLA view too heavy for an extra frame is presented at the game's own rate
+whatever the FRAME RATE row says; per-stage XBLA items are listed in
+`docs/backlog.md`. XBLA preparation needs a source checkout; the package
+carries no XBLA tooling. Not in this release: modern lighting.
 
 ### v0.2.0 — QoL Phase 1 (first Windows binary)
 

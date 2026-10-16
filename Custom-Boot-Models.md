@@ -76,8 +76,8 @@ a release must reproduce are in each package's `ATTRIBUTION.md`, which the
 release package carries under `LICENSES\third-party\controllers\<name>\`.
 Their glTF declares every image as `extras.sl_third_party`, never
 `sl_authored`, and the importer refuses a file that claims both. The one
-Sightline-authored part in each — the plain Guide and PS buttons drawn by
-the project owner to replace the logo-shaped originals — is flagged
+Sightline-authored part in each — the plain Guide and PS buttons that
+replace the logo-shaped originals — is flagged
 `sl_authored_part`. No endorsement by the authors is implied. Neither model
 is derived from any GoldenEye data.
 

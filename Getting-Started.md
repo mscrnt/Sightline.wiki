@@ -19,11 +19,15 @@ a ZIP.
    for the path once (it remembers the answer under
    `%LOCALAPPDATA%\sightline`).
 4. Double-click `Sightline.cmd`.
+5. Optional: double-click `Get-Textures.cmd` once for the Community HD
+   textures, then choose PRESENTATION = COMMUNITY HD in the DISPLAY settings
+   (or press F5 in a level).
 
 That is the whole setup. Windows 10 / 11 x64 with OpenGL drivers; the build
 is 32-bit. [[Releases|Releases]] covers what the package contains, how to
 verify the download and where the save is written;
-[[Running the Game|Running-the-Game]] covers the controls and settings.
+[[Running the Game|Running-the-Game]] covers the controls, the settings and
+the three presentations.
 
 ## Option 2 — build from source
 
@@ -98,6 +102,30 @@ option, the controls, the settings pages and the environment tweaks.
 
 runs the headless Facility acceptance (300 pumped frames, no window) and
 reports the result through its exit code.
+
+### 7. Optional: COMMUNITY HD and XBLA
+
+One command prepares both texture packs and every XBLA world asset of the
+single-player campaign, into git-ignored folders that `play.ps1` finds by
+itself:
+
+```powershell
+.\tools\windows\prepare-all.ps1
+.\tools\windows\play.ps1 -Level dam -Presentation XBLA
+```
+
+It runs `prepare-textures.ps1` (the COMMUNITY HD and XBLA texture packs, in
+`texpacks\`) and then `prepare-xbla-assets.ps1 -All` (the XBLA backgrounds,
+skies, characters, props and first-person models of all 20 campaign
+missions, in `worldassets\`). The XBLA source is a separate, user-supplied
+archive — not the N64 ROM — and needs 7-Zip to open; see
+[[ROM Setup|ROM-Setup]] for how the three inputs differ and
+[docs/xbla-setup.md](https://github.com/mscrnt/Sightline/blob/master/docs/xbla-setup.md)
+for the options and the per-stage details. To use the prepared sets with a
+release package instead, pass
+`-TexturesOut "$env:LOCALAPPDATA\sightline\assets\texpacks"` and
+`-WorldOut "$env:LOCALAPPDATA\sightline\assets\worldassets"`: the package
+reads them from there.
 
 ### What else is in `tools\windows`
 

@@ -21,8 +21,8 @@ The rule itself is number 5 of the project's non-negotiables in
 
 ## Documented toggles
 
-These are the toggles `docs/divergences.md` documents as of the current
-public tree (entries D-001 to D-018 plus the mouse-look note). They come in
+These are the player-facing toggles `docs/divergences.md` documents as of
+v0.3.0 (entries D-001 to D-056 plus the mouse-look note). They come in
 two kinds: **environment variables** read by the native build, set in the
 shell before launching, and **persisted settings** in
 `%LOCALAPPDATA%\sightline\config.ini`, changed from the SETTINGS pages
@@ -34,9 +34,18 @@ which therefore always take the original path.
 
 | Toggle | Default | What it controls | Entry |
 |---|---|---|---|
-| `SL_PROP_FADE` | `0` | Distance fade of props. With the default, props are fully visible until the near-fog visibility cull, and the translucent distance-fade band Rare's code applies is removed. `=1` restores Rare's translucent fade exactly. **The documented exception to the default-original rule**, an explicit project-owner decision. | D-004 |
+| `SL_PROP_FADE` | `0` | Distance fade of props. With the default, props are fully visible until the near-fog visibility cull, and the translucent distance-fade band Rare's code applies is removed. `=1` restores Rare's translucent fade exactly. **The documented exception to the default-original rule**, a presentation design decision. | D-004 |
 | `SL_VISRANGE_LEVELSCALE` | `0` (Rare's behaviour) | On Dam, Surface and Surface 2 only. `=1` divides the near-fog visibility triple by the level visibility scale, as its two sibling values already are. Off by default because the asymmetry is the cartridge's own. | D-003 |
 | `SL_MOUSE_LINEAR_LOOK` | `1` (on) | Mouse look is derived linearly from mouse counts instead of through the stick's squared response curve. `=0` restores the previous routing. A live, captured mouse only; the gamepad keeps Rare's stick model. The cartridge had no mouse, so no original mouse behaviour is overridden. | mouse-look note |
+| `SL_DYNDOOR` | `1` (on, every presentation) | A door the game reshapes as it moves (the Dam's yard gates, the roller door, the gas-plant doors) is drawn at the game's own live box; door state, timing and collision stay the game's. `=0` draws every door as the cartridge draws it. Render only. | D-027 |
+| `SL_DESTROYED_KEEP` | `1` | The native destroyed-object vertex store is eight times the cartridge's, so the game's low-memory free of an off-screen destroyed object is not reached in play. `=0` restores the cartridge's store exactly. A documented exception to the default-original rule, as D-004 is; it moves no recorded trace. | D-028 |
+
+The XBLA-specific corrections among D-023 to D-055 (sky, fog ranges,
+lent and borrowed domes, decals and remastered assets) have developer
+switches named in their entries, including `SL_XBLA_AUTHENTIC_FOG=1`
+at run time and `SL_WA_AS_AUTHORED=D-0xx` lists at preparation.
+These paths are inactive in ORIGINAL and COMMUNITY HD. D-027 and D-028
+are presentation-independent exceptions, listed above.
 
 ### Persisted settings (`config.ini`)
 
@@ -55,6 +64,10 @@ which therefore always take the original path.
 | `window_mode` | `0` (WINDOWED) | `1` BORDERLESS (fullscreen-desktop), `2` FULLSCREEN (an exclusive mode). DISPLAY → WINDOW MODE. | D-015 |
 | `window_width`, `window_height`, `fullscreen_width`, `fullscreen_height` | `0` / `0` (not chosen: the launcher's window, the desktop's mode) | The windowed client size and the exclusive mode chosen on DISPLAY → RESOLUTION. | D-015 |
 | `vsync` | `0` (off: the pacer sets the cadence) | The GL swap interval. DISPLAY → VSYNC. | D-015 |
+| `render_fps` | `0` (ORIGINAL: one present per game frame, the accepted pacing) | `30`, `60`, `120`, `144`, `165`, `240`, `-1` UNLIMITED. Extra frames re-draw a finished game frame with a blended camera; the game's tick and its per-tick traces are unchanged. `SL_RENDER_FPS` overrides it for a launch until the row is changed. DISPLAY → FRAME RATE. | high-refresh decision record |
+| `show_fps` | `0` (off) | `1` draws the presented-frames counter. `SL_SHOW_FPS` overrides it for a launch until the row is changed. DISPLAY → SHOW FPS. | high-refresh decision record |
+| `world_detail` | `0` (ORIGINAL: the accepted rendering exactly) | `1` ENHANCED: the near-fog visibility-range rejection of props and characters is not applied at the render seam. Render only; the simulation's own copy of the test is untouched. DISPLAY → WORLD DETAIL, watch GRAPHICS. | D-019 |
+| `presentation` | `0` (ORIGINAL: the accepted rendering exactly, no pack read and no world asset opened) | `1` COMMUNITY HD, `2` XBLA. One value for every visual provider; F5 / View (Create), DISPLAY → PRESENTATION and watch GRAPHICS all step it. It replaced an earlier `textures` row; a config carrying that row is migrated once. | D-020, D-021, D-022 |
 | `bind.<action>.<device>.<slot>` | absent (the compiled default) | The binding table: one line per slot that differs from the default. Edited through BINDINGS. | D-005, D-012, D-018 |
 
 ### Entries with no toggle
@@ -73,7 +86,7 @@ native-only screen with no game state:
   zoom) reach the game as semantics from a keyboard, wheel and controller
   beside the N64 button path.
 - **D-011** — the modern dual-stick pad is the only pad on the native build
-  and the game's control style is pinned to 1.1 Honey; an owner decision,
+  and the game's control style is pinned to 1.1 Honey; a design decision,
   not a rule-5 toggle. The matching build keeps all eight styles.
 - **D-012** — the pad's d-pad is four binding sources in play and the
   bumpers are contextual sources (rebind them to change it).
@@ -83,6 +96,11 @@ native-only screen with no game state:
 - **D-007** — a MODERN texture-filtering presentation that was retired
   unshipped; it is recorded for the history and has no switch in the tree.
 - **D-010** — the ORIGINAL / MODERN controller profile, superseded by D-011.
+- **D-056** — on Egyptian's pre-mission briefing, the Q Branch page carries
+  a line, "Attachment: Recovered floor plan", that opens an annotated sketch
+  of the Golden Gun's chamber; closed by default and on every page change,
+  and nothing else in the briefing or the mission changes. Native front end
+  only.
 
 ```powershell
 $env:SL_PROP_FADE = "1"            # Rare's translucent distance fade
