@@ -90,17 +90,19 @@ size, magic, region and hash separately and names the actual cause.
 ### Verifying the download
 
 ```powershell
-(Get-FileHash .\Sightline-v0.4.0-win32.zip -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.4.1-win32.zip -Algorithm SHA256).Hash
 ```
 
-must equal the hash in `Sightline-v0.4.0-win32.zip.sha256` from the release
+must equal the hash in `Sightline-v0.4.1-win32.zip.sha256` from the release
 page (substitute the version you downloaded). `VERSION.txt` inside the
 package lists the SHA-256 of every shipped file, including `sightline.exe`.
 
 ### COMMUNITY HD or XBLA looks exactly like ORIGINAL
 
-The selected set was not found, so every texture falls back to the game's
-own. The console says which folder was looked for, once per run:
+Since v0.4.1, F5 and the presentation menus skip sets whose required assets
+are missing. If a saved setting still names a set removed after it was
+selected, its textures fall back to the game's own. The console says which
+folder was looked for, once per run:
 
 ```
 sl_texprov: TEXTURES=COMMUNITY HD root=...\sightline\assets\texpacks (player data) set-folder=...\texpacks\community NOT FOUND - every texture falls back to ORIGINAL

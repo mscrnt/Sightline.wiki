@@ -19,10 +19,10 @@ excerpts before a release is cut.
    file's hash:
 
 ```powershell
-(Get-FileHash .\Sightline-v0.4.0-win32.zip -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.4.1-win32.zip -Algorithm SHA256).Hash
 ```
 
-(`sha256sum -c Sightline-v0.4.0-win32.zip.sha256` elsewhere.) The release
+(`sha256sum -c Sightline-v0.4.1-win32.zip.sha256` elsewhere.) The release
 page and `VERSION.txt` inside the package also record the SHA-256 of
 `sightline.exe` and of every other file in the package.
 
@@ -103,6 +103,22 @@ Windows 10 or 11 (x64) with OpenGL drivers. The build is 32-bit. No other
 platform is supported.
 
 ## Versions
+
+### v0.4.1 — Save Persistence
+
+`Sightline-v0.4.1-win32.zip`, SHA-256
+`e6a0858b4929c41e4727e5727d9044c649588cb04c809a3adee0bc6fe6d24b0c`.
+The [v0.4.1 release](https://github.com/mscrnt/Sightline/releases/tag/v0.4.1)
+fixes the cartridge save failing to load after quitting and reopening.
+Intact saves from older native builds are converted on first load; progress
+already overwritten by a prior reset cannot be reconstructed. Keep your
+`%LOCALAPPDATA%\sightline\eeprom.bin` when updating.
+
+The presentation controls skip modes whose required assets are missing, so
+F5 stays on ORIGINAL with only the base game. The file-select difficulty and
+mission labels are centered in both 4:3 and 16:9. See the
+[release notes](https://github.com/mscrnt/Sightline/blob/v0.4.1/docs/releases/v0.4.1.md)
+for the validation scope and the known NVIDIA OpenGL fault.
 
 ### v0.4.0 — Optimized Rendering
 

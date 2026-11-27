@@ -138,9 +138,10 @@ changes.
 
 ![The Dam's gate yard in three vertical slices: ORIGINAL on the left, XBLA in the middle, COMMUNITY HD on the right](https://raw.githubusercontent.com/mscrnt/Sightline/v0.3.0/docs/images/dam-presentations.png)
 
-**Switching.** F5, or View / Create on a controller, cycles ORIGINAL →
-COMMUNITY HD → XBLA in a level. The front end has it under **OPTIONS →
-SETTINGS → DISPLAY → PRESENTATION**, the watch under **SIGHTLINE →
+**Switching.** F5, or View / Create on a controller, cycles through installed
+presentations in a level. Since v0.4.1 it skips sets missing their required
+assets; with only the base game it stays on ORIGINAL. The front end has it
+under **OPTIONS → SETTINGS → DISPLAY → PRESENTATION**, the watch under **SIGHTLINE →
 GRAPHICS**; one stored value (`presentation` in `config.ini`) serves all
 three, and F5 is a binding like any other (the PRESENTATION action).
 

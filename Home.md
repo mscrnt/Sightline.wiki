@@ -32,8 +32,11 @@ data, with small override files for corrections.
 
 ## Current status
 
-**v0.4.0 (Optimized Rendering) is the current release**, a Windows binary
-that needs no toolchain and no clone. It adds **OPTIMIZED RENDERING**, a
+**v0.4.1 (Save Persistence) is the current release**, a Windows binary
+that needs no toolchain and no clone. It fixes cartridge progress disappearing
+after a restart, converts intact saves from older native builds, and keeps
+file-select labels centered. The presentation controls now skip sets whose
+required assets are not installed. v0.4.0 added **OPTIMIZED RENDERING**, a
 setting that is on by default and changes how three parts of the renderer
 submit their geometry; turning it off draws through the original paths, and
 the simulation is the same either way. It is a promise about the picture,
