@@ -14,4 +14,4 @@
 - [[Troubleshooting]]
 
 [Source mirror](https://github.com/mscrnt/Sightline) ·
-[Project board](https://github.com/users/mscrnt/projects/7)
+[Player roadmap](https://github.com/users/mscrnt/projects/9)
