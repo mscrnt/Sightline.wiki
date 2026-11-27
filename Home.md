@@ -32,10 +32,14 @@ data, with small override files for corrections.
 
 ## Current status
 
-**v0.3.0 (Visual Fidelity) is the current release**, a Windows binary that
-needs no toolchain and no clone. It adds **PRESENTATION** — one setting that
-chooses ORIGINAL (the cartridge's own artwork), COMMUNITY HD (the GoldenEye
-007 HD texture pack, fetched on your machine by the package's
+**v0.4.0 (Optimized Rendering) is the current release**, a Windows binary
+that needs no toolchain and no clone. It adds **OPTIMIZED RENDERING**, a
+setting that is on by default and changes how three parts of the renderer
+submit their geometry; turning it off draws through the original paths, and
+the simulation is the same either way. It is a promise about the picture,
+not a speed-up claim. v0.3.0 (Visual Fidelity) added **PRESENTATION** — one
+setting that chooses ORIGINAL (the cartridge's own artwork), COMMUNITY HD
+(the GoldenEye 007 HD texture pack, fetched on your machine by the package's
 `Get-Textures.cmd`) or XBLA (the remaster's textures and world assets,
 prepared from your own sources with a source checkout) — plus WORLD DETAIL,
 FRAME RATE above the game's own rate and a SHOW FPS counter. v0.2.0 (QoL

@@ -19,10 +19,10 @@ excerpts before a release is cut.
    file's hash:
 
 ```powershell
-(Get-FileHash .\Sightline-v0.3.0-win32.zip -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.4.0-win32.zip -Algorithm SHA256).Hash
 ```
 
-(`sha256sum -c Sightline-v0.3.0-win32.zip.sha256` elsewhere.) The release
+(`sha256sum -c Sightline-v0.4.0-win32.zip.sha256` elsewhere.) The release
 page and `VERSION.txt` inside the package also record the SHA-256 of
 `sightline.exe` and of every other file in the package.
 
@@ -39,7 +39,7 @@ page and `VERSION.txt` inside the package also record the SHA-256 of
 | `data\asset-overrides\controllers\*.slmodel` | the Xbox and DualSense controller models drawn on the watch's controller page (third-party CC-BY-4.0 work, modified; see [[Custom Boot Models|Custom-Boot-Models]]) |
 | `LICENSES\` | the Sightline code (0BSD) and artwork (CC0) grants, the inventory `README.md`, `asset-overrides-LICENSE.md`, and `third-party\controllers\<name>\ATTRIBUTION.md` for each controller model |
 | `README.txt` | the ROM requirement, quick start, the optional Community HD textures, where files are written, how to verify the download |
-| `VERSION.txt` | provenance: version, source commits and tags, build date, toolchain identity, build flags, the link-map input's hash, and the SHA-256 of every file in the package |
+| `VERSION.txt` | provenance: version, source commits and tags, build date, toolchain identity, build flags, and the SHA-256 of every file in the package (v0.3.0's also recorded the link-map input's hash) |
 
 The package is built by `tools\windows\build.ps1` from a clean checkout of
 the tagged commit and staged, validated and zipped by
@@ -103,6 +103,35 @@ Windows 10 or 11 (x64) with OpenGL drivers. The build is 32-bit. No other
 platform is supported.
 
 ## Versions
+
+### v0.4.0 — Optimized Rendering
+
+`Sightline-v0.4.0-win32.zip`, SHA-256
+`7c523780d46234e1f09425929ea558a5629f961a21d56a16045f0889b6788efb`. Notes:
+the [v0.4.0 release page](https://github.com/mscrnt/Sightline/releases/tag/v0.4.0)
+and [readme.md — Optimized rendering](https://github.com/mscrnt/Sightline/blob/master/readme.md#optimized-rendering).
+It changes how the game is drawn, never how it plays: the simulation, the
+controls and every timer are the same in both positions of the new setting.
+
+- **OPTIMIZED RENDERING — OFF / ON, on by default:** indexed submission of
+  the skydome's cloud draws, a GPU prepass for the background's clip
+  positions, and a per-vertex CPU loop that skips the vertices no mesh of
+  the frame reads. OFF draws all three through the original paths. In
+  **OPTIONS → SETTINGS → DISPLAY** and the watch's **SIGHTLINE → GRAPHICS**;
+  stored as `optimized_rendering` in `config.ini`, and a config written
+  before this setting existed reads as on.
+- **What was measured:** with the setting off for one start and on for the
+  next, nine frame-matched moments across Runway, Frigate and Facility were
+  byte-identical at 640×480. A four-start Runway comparison at 640×480 found
+  no material regression under the project's narrow relative screen, which
+  returned no optimization verdict. This is **not** a speed-up claim, not a
+  1080p60 claim and not a promise about other scenes or resolutions.
+
+Known issue: an intermittent first-frame fault inside the NVIDIA OpenGL
+driver was observed during validation, including starts with the setting
+off; its cause is unresolved (see [[Troubleshooting|Troubleshooting]]). The
+gun-barrel / sniper intro's widescreen composition (internal #67) is still
+open. Not in this release: modern lighting.
 
 ### v0.3.0 — Visual Fidelity
 

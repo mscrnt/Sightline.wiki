@@ -186,6 +186,12 @@ independently as a standalone AI overhaul on the matching build.
   sim/render decoupling — extra frames re-draw a finished game frame with a
   blended camera, and the game still ticks at its own rate — and not
   Phase 3's derived lighting, which remains a goal.
+- **v0.4.0 shipped Optimized Rendering**: one setting, on by default, that
+  changes how the skydome's clouds and the background's geometry are
+  submitted, with the picture compared byte for byte against the original
+  paths in three scenes at 640×480. It is a renderer change within Phase 1,
+  not a speed-up claim, and not Phase 2 or Phase 3 work.
+  See [[Releases|Releases]].
 
 Progress is tracked on the
 [project board](https://github.com/users/mscrnt/projects/7).

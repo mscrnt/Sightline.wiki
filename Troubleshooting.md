@@ -53,6 +53,17 @@ Running `sightline.exe` on its own is not the supported path: without the
 launcher's environment it opens no window and finds no ROM. Use
 `Sightline.cmd`.
 
+### The game closes on its first frame with `nvoglv32.dll` on the console
+
+A known, unresolved issue: intermittently, on NVIDIA OpenGL drivers, a start
+ends on its very first frame inside the graphics driver. The console shows
+`ACCESS VIOLATION` with `module at eip: nvoglv32.dll`. It was observed with
+OPTIMIZED RENDERING off, on the original rendering paths, so the setting is
+not established as its cause, and its initiating cause is not known.
+
+Start the game again; if it keeps happening, report it with the full
+console output.
+
 ### `name.z64.z64` — the hidden-extension trap
 
 Windows Explorer hides known extensions by default, so renaming an extracted
@@ -79,10 +90,10 @@ size, magic, region and hash separately and names the actual cause.
 ### Verifying the download
 
 ```powershell
-(Get-FileHash .\Sightline-v0.3.0-win32.zip -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.4.0-win32.zip -Algorithm SHA256).Hash
 ```
 
-must equal the hash in `Sightline-v0.3.0-win32.zip.sha256` from the release
+must equal the hash in `Sightline-v0.4.0-win32.zip.sha256` from the release
 page (substitute the version you downloaded). `VERSION.txt` inside the
 package lists the SHA-256 of every shipped file, including `sightline.exe`.
 

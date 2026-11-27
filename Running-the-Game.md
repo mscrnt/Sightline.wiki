@@ -107,12 +107,13 @@ the next frame or the next poll, with no restart.
 |---|---|
 | CONTROL | LOOK UP/DOWN (the pad stick's pitch convention, the game's own option), AIM CONTROL (hold / toggle, the game's own option), INVERT MOUSE Y, MOUSE SENSITIVITY, SCOPED SENSITIVITY, BINDINGS |
 | GAMEPLAY | SPRINT (OFF / ON), SPRINT MODE (HOLD / TOGGLE), CROUCH MODE (HOLD / TOGGLE) |
-| DISPLAY | WINDOW MODE, RESOLUTION, VSYNC, FRAME RATE, SHOW FPS, ASPECT RATIO (4:3 / 16:9 / 21:9 / 32:9), FIELD OF VIEW, WORLD DETAIL (ORIGINAL / ENHANCED), PRESENTATION (ORIGINAL / COMMUNITY HD / XBLA) |
+| DISPLAY | WINDOW MODE, RESOLUTION, VSYNC, FRAME RATE, SHOW FPS, ASPECT RATIO (4:3 / 16:9 / 21:9 / 32:9), FIELD OF VIEW, WORLD DETAIL (ORIGINAL / ENHANCED), PRESENTATION (ORIGINAL / COMMUNITY HD / XBLA), OPTIMIZED RENDERING (OFF / ON) |
 | PAD | BUTTON LAYOUT, STICK LAYOUT, LOOK SENSITIVITY, LOOK DEADZONE, MOVE DEADZONE, CONTROLLER (the attached family, informational), BINDINGS |
 
-In the watch, **GRAPHICS** holds WORLD DETAIL and PRESENTATION; **DISPLAY**
-holds the window, frame-rate, aspect and FOV rows; **CONTROLS** holds the
-layouts, the stick tuning, the mouse rows and BINDINGS.
+In the watch, **GRAPHICS** holds WORLD DETAIL, PRESENTATION and
+OPTIMIZED RENDERING; **DISPLAY** holds the window, frame-rate, aspect and
+FOV rows; **CONTROLS** holds the layouts, the stick tuning, the mouse rows
+and BINDINGS.
 
 Everything on these pages is persisted in a small, human-readable
 `key=value` file, **`%LOCALAPPDATA%\sightline\config.ini`** (the `-Demo`
@@ -282,12 +283,22 @@ On the DISPLAY tab:
   portal set removes them. Render only: the simulation's own copy of the
   test is untouched.
 - **PRESENTATION** — see [Presentation](#presentation).
+- **OPTIMIZED RENDERING** — ON (the default, since v0.4.0) or OFF. ON
+  submits the skydome's cloud draws as indexed buffers, computes the
+  background's clip positions with a GPU prepass and lets the CPU vertex
+  loop skip vertices no mesh of the frame reads; OFF draws all three through
+  the original paths. The simulation is the same either way. The picture
+  was compared byte for byte between the two positions in three scenes at
+  640×480; it is not a promise about frame rate. A part whose driver lacks
+  what it needs falls back to its original path. Applies at the next frame
+  boundary. See
+  [readme.md — Optimized rendering](https://github.com/mscrnt/Sightline/blob/master/readme.md#optimized-rendering).
 
 The widescreen cursor repair (since v0.2.0): at a wide aspect the game's
 menu pointer is drawn across the whole frame rather than stopping at the
 edge of the 4:3 image, and a click in a side band confirms nothing.
 
-Known issue, still open in v0.3.0: the gun-barrel / sniper intro's
+Known issue, still open in v0.4.0: the gun-barrel / sniper intro's
 composition is misaligned at widescreen aspects (internal #67).
 
 ## Mouse

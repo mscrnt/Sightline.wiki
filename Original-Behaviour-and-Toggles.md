@@ -22,13 +22,16 @@ The rule itself is number 5 of the project's non-negotiables in
 ## Documented toggles
 
 These are the player-facing toggles `docs/divergences.md` documents as of
-v0.3.0 (entries D-001 to D-056 plus the mouse-look note). They come in
-two kinds: **environment variables** read by the native build, set in the
-shell before launching, and **persisted settings** in
-`%LOCALAPPDATA%\sightline\config.ini`, changed from the SETTINGS pages
+v0.4.0, unchanged since v0.3.0 (entries D-001 to D-056 plus the mouse-look
+note). They come in two kinds: **environment variables** read by the
+native build, set in the shell before launching, and **persisted settings**
+in `%LOCALAPPDATA%\sightline\config.ini`, changed from the SETTINGS pages
 ([[Running the Game|Running-the-Game]]). Nothing in the game code reads
 `config.ini`; the store is inactive under trace replay and headless runs,
 which therefore always take the original path.
+
+OPTIMIZED RENDERING (v0.4.0) is a renderer setting, not a divergence: it
+changes how geometry is submitted, not what the game does.
 
 ### Environment variables
 
