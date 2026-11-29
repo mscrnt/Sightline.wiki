@@ -13,10 +13,19 @@ The [player roadmap](https://github.com/users/mscrnt/projects/9) shows published
 | [v0.2.0](https://github.com/mscrnt/Sightline/releases/tag/v0.2.0) | First downloadable Windows version, with modern controls and display settings. |
 | [v0.1.0](https://github.com/mscrnt/Sightline/releases/tag/v0.1.0) | Historical source-only checkpoint; no Windows download. |
 
-## Planned next: v0.6.0 online multiplayer
+## Planned next: v0.6.0 64-bit Windows build
 
-We are planning ways to play with other people online, including games hosted by players and a way to find public games. The design and scope are still being worked out. Steam integration is not part of the current plan.
+The goal is a native 64-bit build that keeps the full single-player campaign, saves, supported game file, controls, visual styles, installer, portable package and update path working. The 32-bit release remains a comparison point while the new build is validated. This milestone does not add online multiplayer or claim to fix the unresolved NVIDIA startup crash.
 
-Lighting and AI improvements are also being explored for later milestones. A milestone is not a release date or a promise that every idea will ship together.
+## Later milestones
+
+| Planned release | Aim |
+| --- | --- |
+| v0.7.0 | Online multiplayer with friends or on community-run servers, without requiring Steam. |
+| v0.8.0 | Optional smarter guard AI, with original behavior still available. |
+| v0.9.0 | Optional modern lighting, including ray-traced shadows on supported hardware. |
+| v0.10.0 | Two-player campaign co-op and multiplayer matches for up to eight players; campaign PvP remains an idea to test. |
+
+A milestone is not a release date or a promise that every idea will ship together.
 
 For current download and setup instructions, see [[Getting Started|Getting-Started]].

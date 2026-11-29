@@ -21,7 +21,7 @@ There is also a [[portable ZIP and a classic ZIP|Releases]] if you prefer to pla
 
 ## What is next
 
-Online multiplayer is the next planned milestone, v0.6.0. Its design and scope are still being worked out. Follow the [player roadmap](https://github.com/users/mscrnt/projects/9) for current plans; no release date has been announced.
+The next planned milestone, v0.6.0, is a native 64-bit Windows build. Online multiplayer moves to v0.7.0, followed by guard AI, lighting and later co-op plans. Follow the [player roadmap](https://github.com/users/mscrnt/projects/9) for current plans; no release date has been announced.
 
 ## Help and more information
 
