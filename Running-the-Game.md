@@ -1,10 +1,13 @@
 # Running the Game
 
-Two launchers start the same game:
+Sightline has three player downloads and a developer launch route:
 
-- **A release package:** double-click `Sightline.cmd` in the extracted
-  folder. It finds your ROM, opens a 960x720 window and runs `sightline.exe`
-  from that folder. See [[Releases|Releases]] for the first-run steps.
+- **Installed release:** start Sightline from its shortcut. The Sightline
+  Launcher offers display and starting options and optional update checks.
+- **Portable ZIP:** extract it and double-click `Sightline.exe`. Saves and
+  settings stay in that folder.
+- **Classic ZIP:** double-click `Sightline.cmd` in the extracted folder.
+  It finds your ROM and runs `sightline.exe` from that folder.
 - **A source checkout:** `tools\windows\play.ps1` from an ordinary
   PowerShell prompt at the repository root. It needs a ROM
   ([[ROM Setup|ROM-Setup]]) and builds first if `build\win32\sightline.exe`
@@ -15,7 +18,9 @@ Two launchers start the same game:
 .\tools\windows\play.ps1 -Level dam -Difficulty 2    # straight into a level (developer)
 ```
 
-The controls, settings and file locations below apply to both.
+The controls and in-game settings below apply to every route. The file
+locations table describes the classic ZIP and source checkout; portable
+files stay in the extracted portable folder.
 
 ## What to expect
 
@@ -384,8 +389,9 @@ public tree makes no claim about how they behave natively.
 
 ## Saves and other files
 
-The native build keeps everything it writes outside the game folder and
-outside the repository:
+The classic ZIP and source checkout keep their saves and settings outside
+the game folder and repository. The portable ZIP keeps its player data
+inside its extracted folder:
 
 | What | Where | Override |
 |---|---|---|

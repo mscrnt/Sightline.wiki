@@ -2,28 +2,26 @@
 
 Sightline lets you play the GoldenEye 007 single-player campaign on Windows with your own compatible copy of the game. It does not include the game ROM or optional artwork packs.
 
-**[Download the latest release](https://github.com/mscrnt/Sightline/releases/latest)** · [[Getting Started|Getting-Started]] · [Player roadmap](https://github.com/users/mscrnt/projects/9)
+**[Download v0.5.0](https://github.com/mscrnt/Sightline/releases/tag/v0.5.0)** · [[Getting Started|Getting-Started]] · [Player roadmap](https://github.com/users/mscrnt/projects/9)
 
 ## Start playing
 
-The current release is **v0.4.1**. Download and extract its Windows ZIP, then double-click **Sightline.cmd**. If your GoldenEye 007 (USA) `.z64` ROM is elsewhere, the launcher asks for its location and remembers it. See [[Getting Started|Getting-Started]] and [[ROM Setup|ROM-Setup]] for help.
+The current release is **v0.5.0**. Download `Sightline-v0.5.0-setup.exe`, run the installer, and choose your compatible GoldenEye 007 (USA) `.z64` game file. Setup can use it where it is or copy or move it into Sightline. After installation, start Sightline from its shortcut.
 
-The current package uses a launcher. A regular installer, graphical first-run setup, and direct game shortcut are planned for v0.5.0.
+There is also a [[portable ZIP and a classic ZIP|Releases]] if you prefer to play without installing. See [[Getting Started|Getting-Started]] for the steps.
 
 ## What is available
 
 - The full single-player campaign, with remappable keyboard, mouse, and controller controls.
 - Widescreen and display choices, plus Original, Community HD, and XBLA visual styles when their required artwork is ready.
 - Saved progress that persists across restarts, including recovery of intact older native saves in v0.4.1.
-- An optional Optimized Rendering setting.
+- A Sightline Launcher for starting options and optional signed update checks. Updates download the full installer.
 
 [[Releases]] explains what each version added. [[Running the Game|Running-the-Game]] covers controls and settings. [[Features and Roadmap|Features-and-Roadmap]] shows what is planned next.
 
-## Next: easier setup and updates
+## What is next
 
-The planned **v0.5.0** release aims to replace manual setup with one installer. Players will choose where their own ROM already lives, select Original or enhanced options, and prepare optional artwork through a graphical flow. Update checks will be optional, with a way to install later releases from within Sightline. The ROM and XBLA source will remain user-supplied; Community HD will come from its maintainers.
-
-Follow the [player roadmap](https://github.com/users/mscrnt/projects/9) for current plans. No release date has been announced.
+Online multiplayer is the next planned milestone, v0.6.0. Its design and scope are still being worked out. Follow the [player roadmap](https://github.com/users/mscrnt/projects/9) for current plans; no release date has been announced.
 
 ## Help and more information
 

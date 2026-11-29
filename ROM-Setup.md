@@ -18,7 +18,15 @@ The native build and the matching build target the NTSC-U cartridge:
 The matching build also targets the JP and PAL dumps upstream supports; the
 native Windows launcher is documented against the US dump.
 
-## Where to put it
+## Where to put it for a release
+
+The v0.5.0 installer asks you to select your `.z64` file. You can leave
+it where it is, copy it into Sightline or move it after setup verifies
+the copy. The portable ZIP's `README.txt` explains where to put your
+file in its extracted folder. The classic ZIP can use a `.z64` beside
+`Sightline.cmd` or ask for the file's path and remember it.
+
+## Where to put it for a source checkout
 
 Either of these works. Both are ignored by Git, and the ROM must never be
 committed.
@@ -84,7 +92,7 @@ ROM, and none of them is a substitute for it.
 | Input | Needed for | Identity |
 |---|---|---|
 | **GoldenEye 007 (USA) N64 ROM** — required | the game itself, and several preparation steps | the dump above |
-| **Community HD release** — optional | the COMMUNITY HD texture pack | the [GoldenEye 007 HD](https://github.com/GhostlyDark/GoldenEye-007-HD) project's pinned release, downloaded on your machine from its maintainers by `Get-Textures.cmd` (release package) or `prepare-textures.ps1` (source checkout), and checked against the size and SHA-256 in `community-source.json` |
+| **Community HD release** — optional | the COMMUNITY HD texture pack | the [GoldenEye 007 HD](https://github.com/GhostlyDark/GoldenEye-007-HD) project's pinned release, downloaded on your machine from its maintainers by v0.5.0 setup, `Get-Textures.cmd` (ZIP package) or `prepare-textures.ps1` (source checkout), and checked against the size and SHA-256 in `community-source.json` |
 | **XBLA source archive** — optional | the XBLA texture pack and world assets | user-supplied; Sightline does not provide, locate or download it |
 
 One XBLA archive is known to work with the current preparation tools:

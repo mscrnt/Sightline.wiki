@@ -1,11 +1,20 @@
 # Troubleshooting
 
-The problems the release launcher, the game and the scripts in
+The problems the release launchers, the game and the scripts in
 `tools\windows` already diagnose, and what each message means. If a message
 is not listed here, the launcher or script that printed it usually explains
 itself in the lines that follow.
 
-## Release package
+## v0.5.0 installer and portable ZIP
+
+The installed release starts through the **Sightline Launcher** from its
+shortcut. The installer asks for your compatible `.z64` file and can prepare
+optional artwork. The portable ZIP starts with `Sightline.exe` and keeps
+its saves and settings in the extracted folder. Read its `README.txt` for
+ROM placement. If an update is offered, the installed launcher downloads
+and verifies the full signed installer; it does not patch individual files.
+
+## Classic ZIP (`Sightline.cmd`)
 
 ### `Sightline: sightline.exe is not beside this launcher. Extract the whole ZIP.`
 
@@ -90,12 +99,12 @@ size, magic, region and hash separately and names the actual cause.
 ### Verifying the download
 
 ```powershell
-(Get-FileHash .\Sightline-v0.4.1-win32.zip -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.5.0-setup.exe -Algorithm SHA256).Hash
 ```
 
-must equal the hash in `Sightline-v0.4.1-win32.zip.sha256` from the release
-page (substitute the version you downloaded). `VERSION.txt` inside the
-package lists the SHA-256 of every shipped file, including `sightline.exe`.
+must equal the hash in `Sightline-v0.5.0-setup.exe.sha256` from the release
+page (substitute the file you downloaded). `VERSION.txt` inside the classic
+ZIP lists the SHA-256 of every shipped file, including `sightline.exe`.
 
 ### COMMUNITY HD or XBLA looks exactly like ORIGINAL
 
@@ -108,7 +117,10 @@ folder was looked for, once per run:
 sl_texprov: TEXTURES=COMMUNITY HD root=...\sightline\assets\texpacks (player data) set-folder=...\texpacks\community NOT FOUND - every texture falls back to ORIGINAL
 ```
 
-- **Release package:** run `Get-Textures.cmd` (COMMUNITY HD). XBLA needs a
+- **Installed release:** use setup to prepare optional artwork. COMMUNITY HD
+  comes from its maintainers; XBLA requires your own remaster archive.
+- **Portable or classic ZIP:** run the included `Get-Textures.cmd`
+  (COMMUNITY HD). For the classic ZIP, XBLA needs a
   texture pack and world assets prepared with a source checkout and written
   to `%LOCALAPPDATA%\sightline\assets\texpacks` and `...\worldassets` (the
   `-TexturesOut` / `-WorldOut` parameters of `prepare-all.ps1`).

@@ -1,39 +1,33 @@
 # Releases
 
-Sightline is released as a Windows package on the GitHub
-[Releases](https://github.com/mscrnt/Sightline/releases) page. A release
-package is the quickest way to play: no toolchain, no clone, no Python. You
-still need your own ROM — see [[ROM Setup|ROM-Setup]].
-
-Every release package contains **no GoldenEye ROM and no game data**.
-Everything the game draws, plays and loads is read from your own ROM at run
-time, and the package validator scans every shipped file for ROM-derived
-excerpts before a release is cut.
+Sightline is released for Windows on the GitHub [Releases](https://github.com/mscrnt/Sightline/releases) page. You need your own compatible GoldenEye 007 (USA) ROM; see [[ROM Setup|ROM-Setup]]. The downloads contain no GoldenEye ROM, XBLA archive or ROM-derived game assets.
 
 ## Getting a release
 
-1. Open the [Releases](https://github.com/mscrnt/Sightline/releases) page
-   and download the latest `Sightline-vX.Y.Z-win32.zip`.
-2. To verify it, download the `Sightline-vX.Y.Z-win32.zip.sha256` file
-   beside it — one line, `<sha256>  <file name>` — and compare it with the
-   file's hash:
+The current release is **v0.5.0**. Most players should download `Sightline-v0.5.0-setup.exe` from the [v0.5.0 release](https://github.com/mscrnt/Sightline/releases/tag/v0.5.0). It provides a guided installer and shortcuts. The same page also has a portable ZIP that keeps its saves and settings in the extracted folder and a classic `win32.zip` package with `Sightline.cmd`.
+
+The release includes a `.sha256` file for each download and `SHA256SUMS.txt`. Compare a download with the hash shown there. For example:
 
 ```powershell
-(Get-FileHash .\Sightline-v0.4.1-win32.zip -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.5.0-setup.exe -Algorithm SHA256).Hash
 ```
 
-(`sha256sum -c Sightline-v0.4.1-win32.zip.sha256` elsewhere.) The release
-page and `VERSION.txt` inside the package also record the SHA-256 of
-`sightline.exe` and of every other file in the package.
+The expected installer SHA-256 is `11279a826c51c643a09ae239059d9e7897626a011537556c76155a9aff27c7b4`. The portable ZIP is `8b3b53bd57011f4748bf7c2de323037bc9095cf2efe2fe63b3d41000e43834af`; the classic ZIP is `5fb52b604854c5c810a971a3487bc43898835b4a9195d2c045469570ff241863`.
 
-## What the package contains
+## v0.5.0 installer and portable package
+
+Run the installer and choose your ROM. You may leave it where it is or have setup copy or move it into Sightline. Setup can prepare Community HD from its maintainers and XBLA artwork from your own remaster archive; both are optional. Start the installed game from its shortcut. The Sightline Launcher offers display and starting options and optional update checks. Updates currently download and verify the full signed installer.
+
+For portable play, extract `Sightline-v0.5.0-portable.zip` and run `Sightline.exe`. Read its `README.txt` for ROM placement and Community HD setup. The portable package keeps saves and settings in its folder. [[Getting Started|Getting-Started]] has the short setup steps.
+
+## Classic ZIP contents and first run
 
 | File | What it is |
 |---|---|
 | `sightline.exe` | the game: a 32-bit (i686, PE32) Windows executable |
 | `SDL2.dll`, `libwinpthread-1.dll` | the runtime DLLs the executable imports (read off its import table at packaging time, not a hand-kept list) |
 | `Sightline.cmd` | the launcher: finds your ROM, sets the launch environment and runs `sightline.exe` |
-| `Get-Textures.cmd` | optional, since v0.3.0: fetches the Community HD texture pack from its maintainers and converts it for the COMMUNITY HD presentation (see [First run](#first-run)) |
+| `Get-Textures.cmd` | optional, since v0.3.0: fetches the Community HD texture pack from its maintainers and converts it for the COMMUNITY HD presentation (see [Classic ZIP first run](#classic-zip-first-run)) |
 | `tools\get-textures.ps1`, `tools\community-source.json`, `tools\mapping\community.json` | what `Get-Textures.cmd` runs: the fetcher and converter, the pinned release's identity (repository, tag, asset name, size, SHA-256), and the texture-number mapping — identities only, no pixels |
 | `data\asset-overrides\boot\*.slmodel` | the four Sightline-authored boot-screen models (CC0) |
 | `data\asset-overrides\controllers\*.slmodel` | the Xbox and DualSense controller models drawn on the watch's controller page (third-party CC-BY-4.0 work, modified; see [[Custom Boot Models|Custom-Boot-Models]]) |
@@ -46,7 +40,7 @@ the tagged commit and staged, validated and zipped by
 `tools\windows\package-release.ps1` / `validate-package.ps1` — see
 [[Building|Building]].
 
-## First run
+## Classic ZIP first run
 
 1. Extract the whole ZIP to a folder of your choice. Running `sightline.exe`
    on its own is not the supported path: without the launcher's environment
@@ -103,6 +97,21 @@ Windows 10 or 11 (x64) with OpenGL drivers. The build is 32-bit. No other
 platform is supported.
 
 ## Versions
+
+### v0.5.0 — Easier Setup and Updates
+
+The [v0.5.0 release](https://github.com/mscrnt/Sightline/releases/tag/v0.5.0)
+adds the signed Windows installer, Sightline Launcher and portable ZIP.
+Setup can use your compatible ROM in place or copy or move it into Sightline.
+It can prepare optional Community HD artwork from its maintainers or XBLA
+artwork from your own archive. The launcher offers window, aspect,
+presentation, sprint and Optimized Rendering choices. Update checks are
+optional; updates download and verify the full signed installer.
+
+The installer, game, launcher and uninstaller were signature-checked. The
+installer passed an install/uninstall test, and existing saves and settings
+were preserved. An intermittent NVIDIA OpenGL first-frame crash remains
+under investigation; v0.5.0 does not claim to fix it.
 
 ### v0.4.1 — Save Persistence
 
@@ -234,4 +243,4 @@ Sightline does not distribute ROM-derived data. Notes:
 - [[Getting Started|Getting-Started]]
 - [[Running the Game|Running-the-Game]]
 - [[Troubleshooting|Troubleshooting]]
-- [readme.md — Play a release](https://github.com/mscrnt/Sightline/blob/master/readme.md#play-a-release-windows)
+- [readme.md — Start playing](https://github.com/mscrnt/Sightline/blob/master/readme.md#start-playing)
