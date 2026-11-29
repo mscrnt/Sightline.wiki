@@ -15,7 +15,7 @@ The [player roadmap](https://github.com/users/mscrnt/projects/9) shows published
 
 ## Planned next: v0.6.0 64-bit Windows build
 
-The goal is a native 64-bit build that keeps the full single-player campaign, saves, supported game file, controls, visual styles, installer, portable package and update path working. The 32-bit release remains a comparison point while the new build is validated. This milestone does not add online multiplayer or claim to fix the unresolved NVIDIA startup crash.
+The goal is a native 64-bit build that keeps the full single-player campaign, saves, supported game file, controls, visual styles, installer, portable package and update path working. The 32-bit release remains a comparison point while the new build is validated.
 
 ## Later milestones
 
