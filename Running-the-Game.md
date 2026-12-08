@@ -1,12 +1,12 @@
 # Running the Game
 
-Sightline has three player downloads and a developer launch route:
+Sightline v0.6.0 has three 64-bit Windows player downloads and a developer launch route:
 
 - **Installed release:** start Sightline from its shortcut. The Sightline
   Launcher offers display and starting options and optional update checks.
 - **Portable ZIP:** extract it and double-click `Sightline.exe`. Saves and
   settings stay in that folder.
-- **Classic ZIP:** double-click `Sightline.cmd` in the extracted folder.
+- **Plain game ZIP:** double-click `Sightline.cmd` in the extracted folder.
   It finds your ROM and runs `sightline.exe` from that folder.
 - **A source checkout:** `tools\windows\play.ps1` from an ordinary
   PowerShell prompt at the repository root. It needs a ROM
@@ -18,14 +18,14 @@ Sightline has three player downloads and a developer launch route:
 .\tools\windows\play.ps1 -Level dam -Difficulty 2    # straight into a level (developer)
 ```
 
-The controls and in-game settings below apply to every route. The file
-locations table describes the classic ZIP and source checkout; portable
+The controls and in-game settings below describe the current player release. The file
+locations table describes the plain game ZIP and source checkout; portable
 files stay in the extracted portable folder.
 
 ## What to expect
 
-This is the native Windows build: the game code compiled as a 32-bit Windows
-executable against a thin SDL2 platform layer and an OpenGL renderer, reading
+The v0.6.0 game and launcher are native 64-bit Windows programs. The game uses
+a thin SDL2 platform layer and an OpenGL renderer, reading
 level data, models and textures out of your own ROM at run time. No emulator
 is involved. Original behaviour — Rare's bugs included — is preserved by
 default; the intentional changes sit behind settings and toggles that
@@ -50,13 +50,14 @@ family is attached.
 | move | W A S D | left stick |
 | look | mouse | right stick |
 | fire | left mouse, or F | RT (R2), or RB (R1) |
-| aim | right mouse, or Q | LT (L2), or LB (L1) |
+| aim | right mouse | LT (L2); LB (L1) when the weapon wheel is off |
 | interact | E | A (Cross) |
 | reload | R | X (Square) |
 | crouch | Left Ctrl — hold, by default | B (Circle) |
 | sprint | Left Shift — hold, by default; off until SPRINT is switched on | L3 (left stick click) |
-| previous weapon | 1, or wheel up | d-pad left |
-| next weapon | 2, or wheel down | d-pad right |
+| weapon class | 1–5 or numpad 1–5 cycle owned handguns, assault weapons, SMGs, explosives and equipment | — |
+| previous / next weapon | wheel up / down | d-pad left / right |
+| weapon wheel (optional, off by default) | Q or middle mouse; double-tap Q returns to the previous item | LB (L1) in the default layout when enabled |
 | scope zoom in / out | wheel up / down while aiming with the sniper rifle or the camera | d-pad up / down |
 | classic B | Space (use-or-reload, as the cartridge's B) | — |
 | watch / pause | Tab or Esc | Start (Options) |
@@ -67,12 +68,11 @@ family is attached.
 | quit | main menu → **4. QUIT GAME**, or close the window (Alt+F4) | 4. QUIT GAME |
 
 Y (Triangle) and R3 are bound to nothing in the DEFAULT layout, and the
-controller page shows them as **UNBOUND** rather than hiding them. The
-bumpers mirror the triggers on purpose: RB is a second fire and LB a second
-aim. The wheel and the bumpers are *contextual* sources — a weapon-cycle
-binding on them is live on foot and a zoom binding is live while aiming
-with an adjustable scope — so the wheel's default (previous / next weapon,
-zoom in / out) is two rows of the binding table rather than a special case.
+controller page shows them as **UNBOUND** rather than hiding them. RB is a
+second fire binding. LB is a second aim binding while the optional weapon
+wheel is off; enabling the wheel makes LB open it. The mouse wheel is
+contextual: it cycles weapons on foot and zooms while aiming with an
+adjustable scope.
 
 **Esc does not quit.** Tab and Esc open the watch; QUIT GAME on the main
 menu or closing the window is the way out.
@@ -389,7 +389,7 @@ public tree makes no claim about how they behave natively.
 
 ## Saves and other files
 
-The classic ZIP and source checkout keep their saves and settings outside
+The plain game ZIP and source checkout keep their saves and settings outside
 the game folder and repository. The portable ZIP keeps its player data
 inside its extracted folder:
 

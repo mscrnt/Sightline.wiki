@@ -1,10 +1,11 @@
 # Building
 
-Two builds exist, and they are different things:
+There are two native Windows architecture targets and a separate matching build:
 
-- the **native Windows build** — `build\win32\sightline.exe`, produced by
-  `tools\windows\build.ps1`. This is what you play, and what a release
-  package contains.
+- the **native Windows build** — `tools\windows\build.ps1 -Architecture x64`
+  produces `build\win64\sightline.exe`, the architecture used for the v0.6.0
+  player release. Without `-Architecture`, the script still builds the
+  historical x86 target in `build\win32\`, which `play.ps1` uses by default.
 - the **matching build** — the original decomp compiled to a byte-identical
   N64 ROM with the IDO compiler, driven by `make` on Linux. This is the
   correctness oracle and is kept buildable permanently.
@@ -24,6 +25,10 @@ at the repository root:
 .\tools\windows\test.ps1      # headless Facility acceptance
 ```
 
+The commands above exercise the default x86 developer path. For the v0.6.0
+architecture, use `build.ps1 -Architecture x64` with the x64 MinGW and SDL2
+toolchain installed. Use the packaged release to play without building.
+
 ### `setup.ps1` — what it checks and installs
 
 `setup.ps1` reports; `setup.ps1 -Install` installs what is missing with
@@ -38,7 +43,7 @@ winget install --id MSYS2.MSYS2
 
 Every requirement is validated by querying the executable, and the last check
 compiles and links a real SDL2 program and reads its PE header back, so
-"Toolchain satisfied" means the toolchain actually produced a 32-bit,
+"Toolchain satisfied" for this default setup path means the toolchain produced a 32-bit,
 large-address-aware image with SDL2 linked. The checks:
 
 | Check | Package installed by `-Install` |
@@ -130,11 +135,12 @@ a ROM with one changed byte is refused).
 
 ```powershell
 .\tools\windows\package-release.ps1 -Version X.Y.Z -SourceDir <clean checkout> `
-    -OutDir <dir> [-Rom <your ROM>] [-CanonicalTag vX.Y.Z] [-PublicTag vX.Y.Z] ...
+    -OutDir <dir> -Architecture x64 [-Rom <your ROM>] `
+    [-CanonicalTag vX.Y.Z] [-PublicTag vX.Y.Z] ...
 ```
 
 Builds nothing and touches no remote. It takes the normal (never `-Demo`)
-`build.ps1` output already in `<SourceDir>\build\win32`, refuses a dirty
+`build.ps1 -Architecture x64` output already in `<SourceDir>\build\win64`, refuses a dirty
 checkout, and stages exactly what a player needs — the executable, the DLLs
 its import table names (walked transitively with `objdump`), every built
 `.slmodel`, `Sightline.cmd` and `README.txt` from `tools\windows\release\`,

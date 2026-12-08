@@ -4,23 +4,31 @@ Sightline is released for Windows on the GitHub [Releases](https://github.com/ms
 
 ## Getting a release
 
-The current release is **v0.5.0**. Most players should download `Sightline-v0.5.0-setup.exe` from the [v0.5.0 release](https://github.com/mscrnt/Sightline/releases/tag/v0.5.0). It provides a guided installer and shortcuts. The same page also has a portable ZIP that keeps its saves and settings in the extracted folder and a classic `win32.zip` package with `Sightline.cmd`.
+The current release is **v0.6.0** for 64-bit Windows 10 and 11. Most players should download `Sightline-v0.6.0-setup.exe` from the [v0.6.0 release](https://github.com/mscrnt/Sightline/releases/tag/v0.6.0). It provides a guided installer and shortcuts. The same page also has a portable ZIP that keeps its saves and settings in the extracted folder, plus a plain Win64 game ZIP for advanced setups.
 
 The release includes a `.sha256` file for each download and `SHA256SUMS.txt`. Compare a download with the hash shown there. For example:
 
 ```powershell
-(Get-FileHash .\Sightline-v0.5.0-setup.exe -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.6.0-setup.exe -Algorithm SHA256).Hash
 ```
 
-The expected installer SHA-256 is `11279a826c51c643a09ae239059d9e7897626a011537556c76155a9aff27c7b4`. The portable ZIP is `8b3b53bd57011f4748bf7c2de323037bc9095cf2efe2fe63b3d41000e43834af`; the classic ZIP is `5fb52b604854c5c810a971a3487bc43898835b4a9195d2c045469570ff241863`.
+The expected v0.6.0 installer SHA-256 is `d0563ca6c467e3685684f1d4dbbbea076c469432eee2b794f012b24fa17728fd`. The portable ZIP is `3caa8632fd53b12b0f4a64ca57cec46530b6d342ff9d1ad992e987ac6f9990d7`; the plain Win64 ZIP is `27e15292dfc77ded67836d8684969ce332c4698f5dc5f0df25c01affe04b50b1`.
 
-## v0.5.0 installer and portable package
+## v0.6.0 installer, portable and plain game packages
+
+The game and launcher are native 64-bit Windows programs. The installer can upgrade an installed v0.5.0 copy while preserving the selected ROM path, saves and settings. It offers Original, optional Community HD and user-supplied XBLA artwork preparation. The Sightline Launcher includes settings presets and optional signed update checks.
+
+For portable play, extract `Sightline-v0.6.0-win64-portable.zip` and run `Sightline.exe`. Its saves and settings stay in the extracted folder. The portable copy does not update itself. The separate `Sightline-v0.6.0-win64.zip` contains the game and `Sightline.cmd` for advanced setups; run the command file after extracting the whole ZIP. Both ZIPs include a `README.txt` and `VERSION.txt`. See [[Getting Started|Getting-Started]] for setup steps and the [v0.6.0 release notes](https://github.com/mscrnt/Sightline/releases/tag/v0.6.0) for changes and limits.
+
+## Historical v0.5.0 installer and portable package
 
 Run the installer and choose your ROM. You may leave it where it is or have setup copy or move it into Sightline. Setup can prepare Community HD from its maintainers and XBLA artwork from your own remaster archive; both are optional. Start the installed game from its shortcut. The Sightline Launcher offers display and starting options and optional update checks. Updates currently download and verify the full signed installer.
 
 For portable play, extract `Sightline-v0.5.0-portable.zip` and run `Sightline.exe`. Read its `README.txt` for ROM placement and Community HD setup. The portable package keeps saves and settings in its folder. [[Getting Started|Getting-Started]] has the short setup steps.
 
 ## Classic ZIP contents and first run
+
+This section describes the historical v0.5.0 `win32.zip` package. The current v0.6.0 plain ZIP has a 64-bit game and its own `README.txt`.
 
 | File | What it is |
 |---|---|
