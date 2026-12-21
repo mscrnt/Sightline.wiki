@@ -20,7 +20,7 @@ native Windows launcher is documented against the US dump.
 
 ## Where to put it for a release
 
-The v0.6.0 installer asks you to select your `.z64` file. You can leave
+The v0.6.1 installer asks you to select your `.z64` file. You can leave
 it where it is, copy it into Sightline or move it after setup verifies
 the copy. The portable ZIP's `README.txt` explains where to put your
 file in its extracted folder. The plain game ZIP can use a `.z64` beside

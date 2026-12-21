@@ -4,21 +4,21 @@ Sightline is released for Windows on the GitHub [Releases](https://github.com/ms
 
 ## Getting a release
 
-The current release is **v0.6.0** for 64-bit Windows 10 and 11. Most players should download `Sightline-v0.6.0-setup.exe` from the [v0.6.0 release](https://github.com/mscrnt/Sightline/releases/tag/v0.6.0). It provides a guided installer and shortcuts. The same page also has a portable ZIP that keeps its saves and settings in the extracted folder, plus a plain Win64 game ZIP for advanced setups.
+The current release is **v0.6.1** for 64-bit Windows 10 and 11. Most players should download `Sightline-v0.6.1-setup.exe` from the [v0.6.1 release](https://github.com/mscrnt/Sightline/releases/tag/v0.6.1). It provides a guided installer and shortcuts. The same page also has a portable ZIP that keeps its saves and settings in the extracted folder, plus a plain Win64 game ZIP for advanced setups.
 
 The release includes a `.sha256` file for each download and `SHA256SUMS.txt`. Compare a download with the hash shown there. For example:
 
 ```powershell
-(Get-FileHash .\Sightline-v0.6.0-setup.exe -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.6.1-setup.exe -Algorithm SHA256).Hash
 ```
 
-The expected v0.6.0 installer SHA-256 is `d0563ca6c467e3685684f1d4dbbbea076c469432eee2b794f012b24fa17728fd`. The portable ZIP is `3caa8632fd53b12b0f4a64ca57cec46530b6d342ff9d1ad992e987ac6f9990d7`; the plain Win64 ZIP is `27e15292dfc77ded67836d8684969ce332c4698f5dc5f0df25c01affe04b50b1`.
+The expected v0.6.1 installer SHA-256 is `500f69f51bf5d6aa89dfaa1618d7e246971d134863a6b0e8f96e81111b70de68`. The portable ZIP is `0c325492a59428d21e68263c4f592cae6dc9ba9894eb108c1615dbefb77a3799`; the plain Win64 ZIP is `7255c910fad4156d9d2bfe141c766e2c5eb9252b6830fe3ef0f336011ed6dc9e`.
 
-## v0.6.0 installer, portable and plain game packages
+## v0.6.1 installer, portable and plain game packages
 
-The game and launcher are native 64-bit Windows programs. The installer can upgrade an installed v0.5.0 copy while preserving the selected ROM path, saves and settings. It offers Original, optional Community HD and user-supplied XBLA artwork preparation. The Sightline Launcher includes settings presets and optional signed update checks.
+The game and launcher are native 64-bit Windows programs. The installer can upgrade an earlier installation while preserving the selected ROM path, saves and settings. It offers Original, optional Community HD and user-supplied XBLA artwork preparation. The Sightline Launcher includes settings presets and optional signed update checks. v0.6.1 improves host audio playback and adds volume controls, fixes the Boris weapon-load crash and repeated tank crush sounds, and makes Space crouch during play.
 
-For portable play, extract `Sightline-v0.6.0-win64-portable.zip` and run `Sightline.exe`. Its saves and settings stay in the extracted folder. The portable copy does not update itself. The separate `Sightline-v0.6.0-win64.zip` contains the game and `Sightline.cmd` for advanced setups; run the command file after extracting the whole ZIP. Both ZIPs include a `README.txt` and `VERSION.txt`. See [[Getting Started|Getting-Started]] for setup steps and the [v0.6.0 release notes](https://github.com/mscrnt/Sightline/releases/tag/v0.6.0) for changes and limits.
+For portable play, extract `Sightline-v0.6.1-win64-portable.zip` and run `Sightline.exe`. Its saves and settings stay in the extracted folder. The portable copy does not update itself. The separate `Sightline-v0.6.1-win64.zip` contains the game and `Sightline.cmd` for advanced setups; run the command file after extracting the whole ZIP. Both ZIPs include a `README.txt` and `VERSION.txt`. See [[Getting Started|Getting-Started]] for setup steps and the [v0.6.1 release notes](https://github.com/mscrnt/Sightline/releases/tag/v0.6.1) for changes and limits.
 
 ## Historical v0.5.0 installer and portable package
 
@@ -28,7 +28,7 @@ For portable play, extract `Sightline-v0.5.0-portable.zip` and run `Sightline.ex
 
 ## Classic ZIP contents and first run
 
-This section describes the historical v0.5.0 `win32.zip` package. The current v0.6.0 plain ZIP has a 64-bit game and its own `README.txt`.
+This section describes the historical v0.5.0 `win32.zip` package. The current v0.6.1 plain ZIP has a 64-bit game and its own `README.txt`.
 
 | File | What it is |
 |---|---|

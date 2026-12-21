@@ -3,7 +3,7 @@
 There are two native Windows architecture targets and a separate matching build:
 
 - the **native Windows build** — `tools\windows\build.ps1 -Architecture x64`
-  produces `build\win64\sightline.exe`, the architecture used for the v0.6.0
+  produces `build\win64\sightline.exe`, the architecture used for the v0.6.1
   player release. Without `-Architecture`, the script still builds the
   historical x86 target in `build\win32\`, which `play.ps1` uses by default.
 - the **matching build** — the original decomp compiled to a byte-identical
@@ -25,7 +25,7 @@ at the repository root:
 .\tools\windows\test.ps1      # headless Facility acceptance
 ```
 
-The commands above exercise the default x86 developer path. For the v0.6.0
+The commands above exercise the default x86 developer path. For the v0.6.1
 architecture, use `build.ps1 -Architecture x64` with the x64 MinGW and SDL2
 toolchain installed. Use the packaged release to play without building.
 

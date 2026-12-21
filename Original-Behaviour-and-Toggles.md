@@ -23,9 +23,9 @@ The rule itself is number 5 of the project's non-negotiables in
 
 The table below records the documented original-behaviour toggles through
 v0.4.0 (entries D-001 to D-056 plus the mouse-look note). It is a historical
-inventory, not a complete list of v0.6.0 settings. The current weapon wheel,
-weapon-class keys and launcher options are described in [[Running the Game|Running-the-Game]]
-and the [v0.6.0 release notes](https://github.com/mscrnt/Sightline/releases/tag/v0.6.0).
+inventory, not a complete list of v0.6.1 settings. The current weapon wheel,
+weapon-class keys, volume controls and launcher options are described in [[Running the Game|Running-the-Game]]
+and the [v0.6.1 release notes](https://github.com/mscrnt/Sightline/releases/tag/v0.6.1).
 The toggles below come in two kinds: **environment variables** read by the
 native build, set in the shell before launching, and **persisted settings**
 in `%LOCALAPPDATA%\sightline\config.ini`, changed from the SETTINGS pages

@@ -5,7 +5,7 @@ The problems the release launchers, the game and the scripts in
 is not listed here, the launcher or script that printed it usually explains
 itself in the lines that follow.
 
-## v0.6.0 installer and portable ZIP
+## v0.6.1 installer and portable ZIP
 
 The installed release starts through the **Sightline Launcher** from its
 shortcut. The installer asks for your compatible `.z64` file and can prepare
@@ -99,10 +99,10 @@ size, magic, region and hash separately and names the actual cause.
 ### Verifying the download
 
 ```powershell
-(Get-FileHash .\Sightline-v0.6.0-setup.exe -Algorithm SHA256).Hash
+(Get-FileHash .\Sightline-v0.6.1-setup.exe -Algorithm SHA256).Hash
 ```
 
-must equal the hash in `Sightline-v0.6.0-setup.exe.sha256` from the release
+must equal the hash in `Sightline-v0.6.1-setup.exe.sha256` from the release
 page (substitute the file you downloaded). `VERSION.txt` inside the plain game
 ZIP lists the SHA-256 of every shipped file, including `sightline.exe`.
 

@@ -1,6 +1,6 @@
 # Running the Game
 
-Sightline v0.6.0 has three 64-bit Windows player downloads and a developer launch route:
+Sightline v0.6.1 has three 64-bit Windows player downloads and a developer launch route:
 
 - **Installed release:** start Sightline from its shortcut. The Sightline
   Launcher offers display and starting options and optional update checks.
@@ -24,7 +24,7 @@ files stay in the extracted portable folder.
 
 ## What to expect
 
-The v0.6.0 game and launcher are native 64-bit Windows programs. The game uses
+The v0.6.1 game and launcher are native 64-bit Windows programs. The game uses
 a thin SDL2 platform layer and an OpenGL renderer, reading
 level data, models and textures out of your own ROM at run time. No emulator
 is involved. Original behaviour — Rare's bugs included — is preserved by
@@ -53,13 +53,12 @@ family is attached.
 | aim | right mouse | LT (L2); LB (L1) when the weapon wheel is off |
 | interact | E | A (Cross) |
 | reload | R | X (Square) |
-| crouch | Left Ctrl — hold, by default | B (Circle) |
+| crouch | Space or Left Ctrl — hold, by default | B (Circle) |
 | sprint | Left Shift — hold, by default; off until SPRINT is switched on | L3 (left stick click) |
 | weapon class | 1–5 or numpad 1–5 cycle owned handguns, assault weapons, SMGs, explosives and equipment | — |
 | previous / next weapon | wheel up / down | d-pad left / right |
 | weapon wheel (optional, off by default) | Q or middle mouse; double-tap Q returns to the previous item | LB (L1) in the default layout when enabled |
 | scope zoom in / out | wheel up / down while aiming with the sniper rifle or the camera | d-pad up / down |
-| classic B | Space (use-or-reload, as the cartridge's B) | — |
 | watch / pause | Tab or Esc | Start (Options) |
 | cycle PRESENTATION (ORIGINAL → COMMUNITY HD → XBLA) | F5 | View (Create) |
 | d-pad | arrow keys | — (the pad's d-pad carries the weapon cycle and the zoom) |
@@ -103,8 +102,8 @@ offered on the native build.
 ## Settings
 
 Two views of one settings store: **OPTIONS → SETTINGS** on the front end
-(a tab strip: CONTROL, GAMEPLAY, DISPLAY, PAD) and the **SIGHTLINE** page in
-Bond's watch during a mission (its GRAPHICS, GAMEPLAY, DISPLAY and CONTROLS
+(a tab strip: CONTROL, GAMEPLAY, DISPLAY, AUDIO, PAD) and the **SIGHTLINE** page in
+Bond's watch during a mission (its GRAPHICS, GAMEPLAY, DISPLAY, AUDIO and CONTROLS
 children). A change made in either shows in the other; most take effect on
 the next frame or the next poll, with no restart.
 
@@ -113,11 +112,12 @@ the next frame or the next poll, with no restart.
 | CONTROL | LOOK UP/DOWN (the pad stick's pitch convention, the game's own option), AIM CONTROL (hold / toggle, the game's own option), INVERT MOUSE Y, MOUSE SENSITIVITY, SCOPED SENSITIVITY, BINDINGS |
 | GAMEPLAY | SPRINT (OFF / ON), SPRINT MODE (HOLD / TOGGLE), CROUCH MODE (HOLD / TOGGLE) |
 | DISPLAY | WINDOW MODE, RESOLUTION, VSYNC, FRAME RATE, SHOW FPS, ASPECT RATIO (4:3 / 16:9 / 21:9 / 32:9), FIELD OF VIEW, WORLD DETAIL (ORIGINAL / ENHANCED), PRESENTATION (ORIGINAL / COMMUNITY HD / XBLA), OPTIMIZED RENDERING (OFF / ON) |
+| AUDIO | MASTER VOLUME, MUSIC VOLUME, EFFECTS VOLUME |
 | PAD | BUTTON LAYOUT, STICK LAYOUT, LOOK SENSITIVITY, LOOK DEADZONE, MOVE DEADZONE, CONTROLLER (the attached family, informational), BINDINGS |
 
 In the watch, **GRAPHICS** holds WORLD DETAIL, PRESENTATION and
 OPTIMIZED RENDERING; **DISPLAY** holds the window, frame-rate, aspect and
-FOV rows; **CONTROLS** holds the layouts, the stick tuning, the mouse rows
+FOV rows; **AUDIO** holds the three volume controls; **CONTROLS** holds the layouts, the stick tuning, the mouse rows
 and BINDINGS.
 
 Everything on these pages is persisted in a small, human-readable
